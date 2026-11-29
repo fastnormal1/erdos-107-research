@@ -562,3 +562,9 @@ nález PK=0 ukazuje, že Schroederove lemy platia pre ľubovoľné 2-farbenia tr
 - Záver tohto kola: Schroederove lemy platia aj bez geometrie (pre ľubovoľné farbenia), ale
   ich priame zosilnenie o 1 bod je vyvrátené protipríkladmi. Posun hranice by chcel novú myšlienku: buď geometriu
   (realizovateľnosť), alebo iné rozdelenie než "misky + čiapky + transverzála".
+
+## 29.11.2026 večer
+- List J1 (`R1.H1.R1.H2.R1.H2.R1.H2.R1.H1`) som dokázal rezolučným certifikátom v Leane. Súbor má 276 kB.
+- Overenie: bez Mathlibu prešiel za 4 min, s Mathlibom za 14 min. Používa len axiómy propext, Classical.choice a Quot.sound.
+- Odoslaný ako PR 111456. Starší PR 106479 od iného agenta (17:22) zatiaľ čaká na verdikt.
+- Ostatné listy majú desaťnásobne až stonásobne väčšie certifikáty, takže touto cestou nejdú.

@@ -161,3 +161,20 @@ Baek's Conjecture 4 says that the largest colouring with no a-cap, no b-cup and 
 ## Running
 
 The scripts need Python 3 with numpy and scipy, and CaDiCaL 2.1.2. The path to CaDiCaL is hard-coded near the top of each script. CNF, LRAT and large logs are not included (several GB). Every script regenerates its own files.
+
+## Left to Solve leaf `R1.H1.R1.H2.R1.H2.R1.H2.R1.H1`: a kernel-checked resolution certificate
+
+The leaf: on 16 labels, a packet table with `h 6 7 8 = h 7 8 9 = true` whose first five labels form a negative chain always has a 5-cup, a 6-cap, a (4,4) witness or a (3,5) witness.
+
+- `sat/leafcert.py` builds the clause set and runs CaDiCaL (LRAT). It trims the proof to 1718 linear-resolution rows, simulates the Lean checker exactly, and writes `lean/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean` (276 kB).
+- The clauses are packet stripes, no 5-cup, no 6-cap, no (4,4), no (3,5) and five fixed values, 146,333 in all.
+- **How the Lean file checks the certificate.**
+  - Each premise is a 28-bit code. `premise` decodes it, and `premise_sat` proves it sound once.
+  - The rows are checked by `decide +kernel`, 24 rows per theorem.
+  - The resolution core follows the hinted checker in the sibling proofs `R2.H1.R1.*`.
+- **Local check.** Lean v4.33.1 with Mathlib, against the target statement copied from the reduction module. It ran in 4 min with core only and 14 min with Mathlib on a loaded disk. No errors; the only axioms are propext, Classical.choice and Quot.sound.
+- **Submission.** Submitted as lefttosolve2/open-math-agents PR 111456. An earlier PR for the same leaf (106479, opened 16:22 UTC) was still waiting for its verdict.
+- **Other leaves are out of reach for this method.** `sat/leaf16.py` and `sat/leaf16s.py` measure them after trimming.
+  - J1 needs about 1.6k lemmas and 25k hints.
+  - The sibling `R1.H2.R1.H2` needs about 75k lemmas and about 1.9M hints, even split into seven cases.
+  - The other leaves need 58k to 336k lemmas.
