@@ -1,0 +1,1 @@
+n=7 k=3 N=18 vars=5429 clauses=98865 forbid=18004 -> UNSAT (holds for signotopes) 12.8s

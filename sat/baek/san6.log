@@ -1,0 +1,7 @@
+n=6 k=3 N=13 vars=1680 clauses=15539 forbid=2415 -> SAT (counterexample) 0.3s
+witness -> D:\Claude Code\Konspirator\erdos-107\sat\baek\ce_n6_k3.txt
+N=13 n=6 k=3 signotope=True 4-cap=False 6-cup=False laced=8 max_interweaved=3 [(0, 4), (1, 10), (2, 11)] -> not a counterexample
+n=7 k=3 N=18 vars=5429 clauses=141129 forbid=60268 -> SAT (counterexample) 0.1s
+witness -> D:\Claude Code\Konspirator\erdos-107\sat\baek\ce_n7_k3.txt
+N=18 n=7 k=3 signotope=True 4-cap=False 7-cup=False laced=8 max_interweaved=3 [(0, 6), (2, 15), (6, 16)] -> not a counterexample
+DONE

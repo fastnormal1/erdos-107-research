@@ -1,0 +1,8 @@
+n=5 k=3 N=9 vars=431 clauses=2335 forbid=135 -> UNSAT (holds for signotopes) 0.3s | lratcheck: s VERIFIED UNSAT (688 lemmas, 577 deletions)
+n=5 k=4 N=10 vars=583 clauses=3654 forbid=165 -> UNSAT (holds for signotopes) 0.0s | lratcheck: s VERIFIED UNSAT (949 lemmas, 815 deletions)
+n=6 k=3 N=13 vars=1680 clauses=14993 forbid=1869 -> UNSAT (holds for signotopes) 0.1s | lratcheck: s VERIFIED UNSAT (4921 lemmas, 5929 deletions)
+n=6 k=4 N=14 vars=2081 clauses=23960 forbid=5475 -> UNSAT (holds for signotopes) 0.1s | lratcheck: s VERIFIED UNSAT (5542 lemmas, 6098 deletions)
+n=6 k=5 N=15 vars=2541 clauses=33576 forbid=8008 -> UNSAT (holds for signotopes) 0.1s | lratcheck: s VERIFIED UNSAT (4431 lemmas, 3370 deletions)
+n=7 k=3 N=18 vars=5429 clauses=98865 forbid=18004 -> UNSAT (holds for signotopes) 11.9s | lratcheck: s VERIFIED UNSAT (111079 lemmas, 143455 deletions)
+n=7 k=4 N=19 vars=6353 clauses=216155 forbid=104676 -> UNSAT (holds for signotopes) 46.5s | lratcheck: s VERIFIED UNSAT (259777 lemmas, 313058 deletions)
+DONE

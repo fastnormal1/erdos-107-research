@@ -1,0 +1,5 @@
+n=6 k=1 N=11 vars=1039 clauses=6210 forbid=28 -> UNSAT (holds for signotopes) 0.0s
+n=6 k=2 N=12 vars=1334 clauses=9443 forbid=321 -> UNSAT (holds for signotopes) 0.1s
+n=6 k=3 N=13 vars=1680 clauses=14993 forbid=1869 -> UNSAT (holds for signotopes) 0.1s
+n=6 k=4 N=14 vars=2081 clauses=23960 forbid=5475 -> UNSAT (holds for signotopes) 0.1s
+n=6 k=5 N=15 vars=2541 clauses=33576 forbid=8008 -> UNSAT (holds for signotopes) 0.1s
