@@ -1,0 +1,3 @@
+weak set-theoretic (7,5,7) N=27 [ETV value 26] vars=28462 clauses=135019 -> SAT 3.9s
+  re-check: longest cup 6, longest cap 4, weak 7-gons 0
+  witness -> D:\Claude Code\Konspirator\erdos-107\sat\etv_ce\w_7_5_7_27.txt

@@ -88,7 +88,7 @@ Consequence: none of these decomposition shapes works for signotopes, and D(6) f
 Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5 = 30. Notation: F(a,b) is the largest 7-gon-free signotope with no a-cup and no b-cap; Schroeder's M7(5;6) corresponds to F(6,5).
 
 - **State ("owner") encoding** `sat/own2.py`: points become their down-set states (Moshkovitz–Shapira).
-  - **Our state encoding finds no 2-colouring of triples that breaks M7(5;6) ≤ 25 (Schroeder Thm 5.2)**, with no signotope axioms at all (PK=0). Caveats: the encoding's soundness is argued, not proved; the LRAT check uses our unverified checker; the statement may already follow from Moshkovitz–Shapira, and we have not checked novelty.
+  - **Our state encoding finds no 2-colouring of triples that breaks M7(5;6) ≤ 25 (Schroeder Thm 5.2)**, with no signotope axioms at all (PK=0). In Baek's terms this proves his weak set-theoretic Conjecture 4 at (7,5,6), see §5c. Caveats: soundness for arbitrary colourings is argued and tested (§5c), not formally proved; the LRAT check uses our unverified checker.
   - It is UNSAT in 818 s, with an LRAT proof of 1.30 M lemmas checked by `sat/lratcheck.c`.
   - The 275 MB proof is not included. Regenerate it with `own2.py 6 5 26 ... PK=0`.
   - F(4,7) = 16 abstractly.
@@ -117,6 +117,40 @@ Baek's Conjecture 5 is from his Erdős–Tuza–Valtr paper. It says that every 
   - Logs are in `sat/baek/`.
 - **Sanity check.** Forbidding k+1 cups instead is SAT. The brute-force checker finds exactly k such cups in that witness for (n,k) = (5,2), (5,3), (6,3) and (7,3). So in these cases the size C(n−1,2)+k does not force k+1.
 - **Limit.** n = 8, k = 3 (24 points) timed out after 15 min.
+
+## 5c. Baek's set-theoretic Erdős–Tuza–Valtr conjecture (weak gons): holds at (7,5,6), fails at (7,5,7) and (7,6,7)
+
+Setting: an arbitrary red/blue colouring of the triples of [N], with no geometry. A **weak** n-gon is a cap and a cup with the same two endpoints whose sizes sum to n+2 (Baek, arXiv 2206.04260, Def. 2.4). A **strong** n-gon (Peters–Szekeres) also needs disjoint interiors.
+
+Baek's Conjecture 4 says that the largest colouring with no a-cap, no b-cup and no weak n-gon has Σ_{i=n−b}^{a−2} C(n−2,i) points. What was known:
+- Baek proved the case (n,4,n) (Thm 2.7).
+- Balko–Valtr refuted the strong version, for example strong (7,4,7) = 17 and strong (7,5,6) ≥ 26.
+- Baek–Balko (SoCG 2025, Thm 7) showed C_weak(7) > 33, so the weak (7,7,7) case fails.
+- The SoCG version of Baek–Balko does not treat the refined weak cases (a,b) ≠ (7,7).
+
+- **(7,5,6) holds: the maximum is 25.** The upper bound is the PK=0 run from §5 (own2 F(6,5)@26 UNSAT, LRAT checked by our checker), read in Baek's setting. 25 points are attained (`sat/etvdirect.py 7 5 6 25`).
+  - The strong version fails here (≥ 26), so (7,5,6) separates the weak and the strong definitions.
+  - **Why own2 PK=0 covers arbitrary colourings.**
+    - Its key lemma, d(u,v) ∉ F(u), only uses two facts: a cup triple w<u<v lengthens the cup ending at uv, and a cap triple lengthens the cap.
+    - The label recurrences and corner rules are definitions.
+    - The gon flags look for a cup and a cap with common endpoints and never ask for disjoint interiors.
+    - Only the signotope packets are geometric, and PK=0 drops them.
+  - **Empirical check** (`sat/own2sound.py`).
+    - 8 random weak-gon-free colourings on 25 points, none of them signotopes, come from the independent encoding below. All 8 are accepted by own2 PK=0 with A, B and chi fixed to the colouring.
+    - 8 colourings that contain weak 7-gons are all rejected.
+- **(7,5,7) and (7,6,7) fail.** `sat/etvdirect.py` finds two colourings. Its variables are the triple colours plus exact-length path indicators.
+  - **27 points**, no 5-cap, no 7-cup, no weak 7-gon (the conjectured maximum is 26): `sat/etv_ce/w_7_5_7_27.txt`, found in 3.9 s.
+  - **32 points**, no 6-cap, no 7-cup, no weak 7-gon (the conjectured maximum is 31): `sat/etv_ce/w_7_6_7_32.txt`, found in 82 s.
+  - `sat/weakverify.py` re-checks both by enumerating every monotone path. Neither has a weak (hence also no strong) m-gon for any m ≥ 7.
+  - Neither colouring is a signotope, so the point-set cases P(7,5,7) and P(7,6,7) remain open.
+  - The sizes equal Balko–Valtr's lower bounds for strong gons (27 and 32). We did not check whether their witnesses are also free of weak gons.
+- **Consequence.** P(7,5,7) is the next open point-set case after Baek's (n,4,n). It cannot be proved by any argument that is valid for all colourings: signotope or other geometric axioms are needed. In particular, own2 PK=0 is useless there.
+- **Weak set-theoretic boundary at n = 7:**
+  - holds: (7,4,7) and (7,5,6);
+  - fails: (7,5,7), (7,6,7) and (7,7,7);
+  - open: (7,6,6), whose conjectured value is 30. Searches at 31 points timed out after 250 s, as did 28 points for (7,5,7) and 33 points for (7,6,7). Logs are in `sat/etv_ce/logs/`.
+- **Sanity check.** The direct encoding reproduces the known values (6,5,5) 14/15, (6,4,6) 11/12 and (7,4,7) 16/17.
+- **Novelty.** We checked Baek 2022, Balko–Valtr, the SoCG version of Baek–Balko and Schroeder 2026. We did not check the JCTA version of Baek–Balko.
 
 ## 6. Pitfalls we hit (so nobody repeats them)
 
