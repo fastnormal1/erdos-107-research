@@ -1,0 +1,13 @@
+16 real points, start x2 score 206
+step 87: x2 score 186 (acc 1)
+step 6455: x2 score 176 (acc 2)
+step 6740: x2 score 161 (acc 6)
+step 8000: cur 161 best 161 acc 7
+step 9048: x2 score 156 (acc 12)
+step 22000: cur 156 best 156 acc 155
+step 30274: x2 score 146 (acc 250)
+step 33145: x2 score 131 (acc 284)
+step 56000: cur 131 best 131 acc 426
+step 67389: x2 score 126 (acc 522)
+step 68000: cur 131 best 126 acc 531
+step 106000: cur 136 best 126 acc 886

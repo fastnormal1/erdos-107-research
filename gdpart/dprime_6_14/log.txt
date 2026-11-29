@@ -1,0 +1,27 @@
+D'(6) N=14
+it 0 vars 1383 0s
+it 50 vars 2199 7s
+it 100 vars 2348 14s
+it 150 vars 2429 22s
+it 200 vars 2507 30s
+it 250 vars 2600 39s
+it 300 vars 2698 49s
+it 350 vars 2795 59s
+it 400 vars 2851 70s
+it 450 vars 2942 81s
+it 500 vars 3032 97s
+it 550 vars 3073 111s
+it 600 vars 3120 136s
+it 650 vars 3167 281s
+it 700 vars 3176 448s
+it 750 vars 3211 651s
+it 800 vars 3242 882s
+it 850 vars 3270 1029s
+it 900 vars 3294 1148s
+it 950 vars 3318 1234s
+it 1000 vars 3334 1332s
+it 1050 vars 3356 1420s
+it 1100 vars 3365 1496s
+it 1150 vars 3372 1585s
+it 1200 vars 3375 1778s
+N=14: D'(6) HOLDS (UNSAT after 1247 its, 2918s)

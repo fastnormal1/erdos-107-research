@@ -1,0 +1,9 @@
+d n=6: A 5 pts cup<=2, B 11 pts cup<=3, rule 00, N=16
+it 0 vars 538 clauses 6296 0s
+it 20 vars 826 clauses 7696 29s
+it 40 vars 867 clauses 7927 48s
+it 60 vars 892 clauses 8075 69s
+N=16: COUNTEREXAMPLE at it 63, bits saved
+d n=6: A 5 pts cup<=2, B 11 pts cup<=3, rule 00, N=16
+it 0 vars 1208 clauses 9624 1s
+N=16: COUNTEREXAMPLE at it 5, bits saved

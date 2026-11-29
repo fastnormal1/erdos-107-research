@@ -1,0 +1,4 @@
+d n=6: A 15 pts cup<=4, B 1 pts cup<=1, rule 00, N=16
+it 0 vars 1927 clauses 30334 0s
+it 20 vars 3208 clauses 36114 7s
+it 40 vars 3762 clauses 38640 13s

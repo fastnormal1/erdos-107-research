@@ -1,0 +1,24 @@
+GD(5,6;6) N=13: classes [1, 2, 3, 4], bounds [4, 6, 4, 1], sum 15
+it 0 vars 1058 0s
+it 50 vars 1968 7s
+it 100 vars 2165 14s
+it 150 vars 2299 22s
+it 200 vars 2385 38s
+it 250 vars 2445 54s
+it 300 vars 2511 65s
+it 350 vars 2530 76s
+it 400 vars 2589 90s
+it 450 vars 2627 103s
+it 500 vars 2646 118s
+it 550 vars 2662 144s
+it 600 vars 2681 160s
+it 650 vars 2690 179s
+it 700 vars 2729 200s
+it 750 vars 2746 221s
+it 800 vars 2770 252s
+it 850 vars 2778 280s
+it 900 vars 2779 316s
+it 950 vars 2792 356s
+it 1000 vars 2794 407s
+it 1050 vars 2798 505s
+N=13: HOLDS (UNSAT after 1057 its, 539s)

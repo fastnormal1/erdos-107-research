@@ -1,0 +1,4 @@
+GD(4,7;7) N=16: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+it 0 vars 3558 1s
+it 50 vars 8407 72s
+N=16: COUNTEREXAMPLE at it 72, bits saved

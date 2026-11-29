@@ -1,0 +1,2 @@
+GD(4,7;7) N=17: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=17: HOLDS (UNSAT after 0 its, 65s)

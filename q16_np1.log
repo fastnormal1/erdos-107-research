@@ -1,0 +1,3 @@
+N=16: no 4-cup, no 7-gon; is there always a 10-subset without a 5-cap whose complement has a 3-cup?
+it 0: 45 good subsets in last X, 8 blocks, 2s
+NO: found a 16-point signotope (no 4-cup, no 7-gon) where every 10-subset has a 5-cap -> ce.txt (8 its)

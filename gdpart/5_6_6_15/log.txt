@@ -1,0 +1,21 @@
+GD(5,6;6) N=15: classes [1, 2, 3, 4], bounds [4, 6, 4, 1], sum 15
+it 0 vars 1924 0s
+it 50 vars 3893 17s
+it 100 vars 4353 41s
+it 150 vars 4525 65s
+it 200 vars 4588 83s
+it 250 vars 4631 106s
+it 300 vars 4694 128s
+it 350 vars 4742 163s
+it 400 vars 4806 192s
+it 450 vars 4816 220s
+it 500 vars 4853 253s
+it 550 vars 4876 291s
+it 600 vars 4892 327s
+it 650 vars 4900 373s
+it 700 vars 4939 422s
+it 750 vars 4970 467s
+it 800 vars 5010 506s
+it 850 vars 5014 554s
+it 900 vars 5036 603s
+it 950 vars 5040 646s

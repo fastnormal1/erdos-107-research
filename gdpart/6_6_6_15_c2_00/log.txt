@@ -1,0 +1,2 @@
+GD(6,6;6) N=15: classes [0, 1, 2, 3, 4], bounds [1, 4, 6, 4, 1], sum 16
+N=15: HOLDS (UNSAT after 0 its, 0s)

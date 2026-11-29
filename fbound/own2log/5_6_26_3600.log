@@ -1,0 +1,2 @@
+K=35, 90386 vars, 1608203 clauses, 36178 witnesses, 142816 packets, 38200 path flags, need=[(4, 5)]
+[owner2] F(5,6) at N=26: UNSAT (541s, K=35, 90386 vars, 1608203 clauses, 36178 witnesses, 142816 packets, 38200 path flags, need=[(4, 5)])

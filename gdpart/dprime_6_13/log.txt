@@ -1,0 +1,11 @@
+D'(6) N=13
+it 0 vars 1015 0s
+it 50 vars 1523 5s
+it 100 vars 1622 10s
+it 150 vars 1691 15s
+it 200 vars 1756 21s
+it 250 vars 1804 28s
+it 300 vars 1924 35s
+it 350 vars 2004 44s
+it 400 vars 2080 54s
+N=13: D'(6) HOLDS (UNSAT after 446 its, 81s)

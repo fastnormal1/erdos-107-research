@@ -1,0 +1,22 @@
+start: hexagons 2 good splits 0
+step 0 cost 30.0 (hex 2, good 0) best 30.0
+step 2000 cost 30.0 (hex 2, good 0) best 30.0
+step 4000 cost 31.0 (hex 2, good 1) best 30.0
+step 6000 cost 15.0 (hex 1, good 0) best 15.0
+step 8000 cost 15.0 (hex 1, good 0) best 15.0
+step 10000 cost 15.0 (hex 1, good 0) best 15.0
+step 12000 cost 15.0 (hex 1, good 0) best 15.0
+step 14000 cost 15.0 (hex 1, good 0) best 15.0
+step 16000 cost 15.0 (hex 1, good 0) best 15.0
+step 18000 cost 15.0 (hex 1, good 0) best 15.0
+step 20000 cost 15.0 (hex 1, good 0) best 15.0
+step 22000 cost 15.0 (hex 1, good 0) best 15.0
+step 24000 cost 15.0 (hex 1, good 0) best 15.0
+step 26000 cost 15.0 (hex 1, good 0) best 15.0
+step 28000 cost 15.0 (hex 1, good 0) best 15.0
+step 30000 cost 15.0 (hex 1, good 0) best 15.0
+step 32000 cost 15.0 (hex 1, good 0) best 15.0
+step 34000 cost 15.0 (hex 1, good 0) best 15.0
+step 36000 cost 15.0 (hex 1, good 0) best 15.0
+step 38000 cost 15.0 (hex 1, good 0) best 15.0
+best cost 15.0 

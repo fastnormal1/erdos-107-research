@@ -1,0 +1,4 @@
+GD(5,5;6) N=11: classes [1, 2, 3], bounds [4, 6, 4], sum 14
+it 0 vars 516 0s
+it 50 vars 1029 5s
+N=11: HOLDS (UNSAT after 84 its, 11s)

@@ -1,0 +1,37 @@
+states: 70 down-sets of 4x4, N=50
+[states] F(5,6) at N=26: TIMEOUT (10800s, 47060 vars 313259 cls, 67 card cons, extra [])
+, N=30
+junction constraint: no point ends a 5-cup and starts a 4-cap
+difference clauses: 5170
+states: 56 down-sets of 5x3, N=30
+junction constraint: no point ends a 5-cup and starts a 4-cap
+lemma 4.1: ends of 6-cups start no 3-cap, at most 6 of them
+states: 56 down-sets of 5x3, N=29
+junction constraint: no point ends a 5-cup and starts a 4-cap
+junction cards: |ends of 5-cups| <= 16, |starts of 4-caps| <= 20
+lemma 4.1: ends of 6-cups start no 3-cap, at most 6 of them
+difference clauses: 5170
+states: 56 down-sets of 5x3, N=30
+states: 70 down-sets of 4x4, N=49
+junction constraint: no point ends a 5-cup and starts a 4-cap
+lemma 4.1: ends of 6-cups start no 3-cap, at most 6 of them
+states: 56 down-sets of 5x3, N=30
+t no 3-cap, at most 6 of them
+difference clauses: 5170
+states: 56 down-sets of 5x3, N=30
+lemma 5.4 (i)-(iii) added
+states: 70 down-sets of 4x4, N=49
+states: 70 down-sets of 4x4, N=31
+[states] F(6,6) at N=31: TIMEOUT (1800s, 97599 vars 695340 cls, 106 card cons, extra ['5,6=25'])
+a 4.1: ends of 6-cups start no 3-cap, at most 6 of them
+states: 56 down-sets of 5x3, N=27
+[states,junc5,4,L41,jcard] F(7,5) at N=27: TIMEOUT (1800s, 63661 vars 409592 cls, 92 card cons, extra ['5,6=25'])
+lemma 5.4 (i)-(iii) added
+states: 70 down-sets of 4x4, N=35
+
+junction cards: |ends of 5-cups| <= 16, |starts of 4-caps| <= 20
+lemma 4.1: ends of 6-cups start no 3-cap, at most 6 of them
+states: 56 down-sets of 5x3, N=27
+chronology clauses: 108861
+difference clauses: 3086
+states: 35 down-sets of 4x3, N=26

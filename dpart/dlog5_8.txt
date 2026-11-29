@@ -1,0 +1,3 @@
+D(5) on N=8: class bounds [1, 3, 3, 1], sum 8
+it 0 vars 128 0s
+N=8: UNSAT after 18 partitions -> D(5) holds for all 8-point signotopes (0s)

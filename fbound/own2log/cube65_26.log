@@ -1,0 +1,18 @@
+11:06:53 start ../fbound/xc/c65_26.cnf K=35 m0=4 order=[(3, 3, 0, 0), (3, 2, 1, 0), (3, 1, 1, 1), (2, 2, 2, 0), (2, 2, 1, 1), (3, 3, 1, 0), (3, 2, 2, 0), (3, 2, 1, 1), (3, 2, 0, 0), (3, 1, 1, 0)] workers=3 timeout=300
+11:08:03 w1 1110 UNSAT 70s | {'UNSAT': 1, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 15}
+11:09:11 w1 1100 UNSAT 68s | {'UNSAT': 2, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 14}
+11:09:53 w2 1101 UNSAT 180s | {'UNSAT': 3, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 13}
+11:11:07 w2 1010 UNSAT 73s | {'UNSAT': 4, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 12}
+11:11:20 w0 1111 UNSAT 266s | {'UNSAT': 5, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 11}
+11:12:23 w0 1000 UNSAT 63s | {'UNSAT': 6, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 10}
+11:12:29 w1 1011 UNSAT 198s | {'UNSAT': 7, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 9}
+11:12:42 w1 0110 UNSAT 13s | {'UNSAT': 8, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 8}
+11:12:44 w2 1001 UNSAT 97s | {'UNSAT': 9, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 7}
+11:12:56 w2 0100 UNSAT 12s | {'UNSAT': 10, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 6}
+11:13:03 w0 0111 UNSAT 40s | {'UNSAT': 11, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 5}
+11:13:14 w1 0101 UNSAT 31s | {'UNSAT': 12, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 4}
+11:13:17 w0 0010 UNSAT 14s | {'UNSAT': 13, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 3}
+11:13:28 w0 0000 UNSAT 11s | {'UNSAT': 14, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 2}
+11:13:30 w2 0011 UNSAT 33s | {'UNSAT': 15, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 1}
+11:13:41 w1 0001 UNSAT 28s | {'UNSAT': 16, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 0}
+11:13:46 DONE ALL UNSAT {'UNSAT': 16, 'SAT': 0, 'TIMEOUT': 0, 'split': 0, 'pending': 0} wall 413s

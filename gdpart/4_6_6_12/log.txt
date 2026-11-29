@@ -1,0 +1,2 @@
+GD(4,6;6) N=12: classes [2, 3, 4], bounds [6, 4, 1], sum 11
+N=12: HOLDS (UNSAT after 0 its, 0s)

@@ -1,0 +1,4 @@
+10:20 killed C7@49 PK=1 nocards (pid 2268, ~6 min), replaced by PK=0 CARDS=c7
+10:50 killed C7@49 c7 PK=0 (replaced by c7x 49 + calibration c7x 50) and enum_holes (131 patterns found)
+11:10 na pokyn (dlhe vypocty neefektivne) zastavene: D7@27..30 vsetky varianty, C7@49, D'(6) 15/16. Ostali len kalibracie D7@31, C7@50 (do 13:00) a test cube_own.
+11:14 cube_own c65_26 (F(6,5)@26 PK=0): DONE ALL UNSAT, 16 kociek, 413 s na 3 jadrach vs 818 s vcelku = ziadne setrenie CPU, len paralelizmus.

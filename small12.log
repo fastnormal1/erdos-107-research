@@ -1,0 +1,2 @@
+it 0 splits 30 pentagons 75 vars 1003 0s
+N=12: UNSAT after 8 iterations, 240 splits -> hypothesis holds for N=12

@@ -1,0 +1,5 @@
+d n=6: A 11 pts cup<=3, B 5 pts cup<=2, rule 00, N=16
+it 0 vars 578 clauses 6450 0s
+it 20 vars 1057 clauses 8586 4s
+it 40 vars 1246 clauses 9518 9s
+N=16: HOLDS for all such compositions (UNSAT after 50 its, 12s)

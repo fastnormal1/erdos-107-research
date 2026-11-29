@@ -1,0 +1,23 @@
+64 points, 67 flippable triples at start
+step 339 acc 250 tested 10 all have D(8); flipped triples vs start 110
+step 635 acc 500 tested 20 all have D(8); flipped triples vs start 154
+step 948 acc 750 tested 30 all have D(8); flipped triples vs start 228
+step 1247 acc 1000 tested 40 all have D(8); flipped triples vs start 284
+step 1533 acc 1250 tested 50 all have D(8); flipped triples vs start 314
+step 1817 acc 1500 tested 60 all have D(8); flipped triples vs start 364
+step 2094 acc 1750 tested 70 all have D(8); flipped triples vs start 422
+step 2359 acc 2000 tested 80 all have D(8); flipped triples vs start 484
+step 2632 acc 2250 tested 90 all have D(8); flipped triples vs start 518
+step 2905 acc 2500 tested 100 all have D(8); flipped triples vs start 518
+step 3190 acc 2750 tested 110 all have D(8); flipped triples vs start 512
+step 3458 acc 3000 tested 120 all have D(8); flipped triples vs start 548
+step 3729 acc 3250 tested 130 all have D(8); flipped triples vs start 568
+step 3999 acc 3500 tested 140 all have D(8); flipped triples vs start 610
+step 4276 acc 3750 tested 150 all have D(8); flipped triples vs start 630
+step 4558 acc 4000 tested 160 all have D(8); flipped triples vs start 656
+step 4825 acc 4250 tested 170 all have D(8); flipped triples vs start 670
+step 5093 acc 4500 tested 180 all have D(8); flipped triples vs start 680
+step 5362 acc 4750 tested 190 all have D(8); flipped triples vs start 704
+step 5633 acc 5000 tested 200 all have D(8); flipped triples vs start 730
+step 5900 acc 5250 tested 210 all have D(8); flipped triples vs start 756
+done: 6000 steps, 5343 accepted flips, 213 distinct sets tested

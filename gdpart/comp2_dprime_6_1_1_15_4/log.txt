@@ -1,0 +1,2 @@
+dprime n=6: A 1 pts cup<=1, B 15 pts cup<=4, rule 00, N=16
+it 0 vars 1936 clauses 30376 1s

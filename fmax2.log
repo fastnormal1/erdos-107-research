@@ -1,0 +1,4 @@
+F(cup<5, cap<4, pair-sum<7) = 7   (0.0s)
+F(cup<4, cap<4, pair-sum<6) = 4   (0.0s)
+F(cup<5, cap<5, pair-sum<7) = 8   (0.1s)
+F(cup<7, cap<4, pair-sum<9) = 16   (1.3s)

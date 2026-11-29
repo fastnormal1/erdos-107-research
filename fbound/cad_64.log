@@ -1,0 +1,57 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 22.1.7 (https://github.com/msys2/MINGW-packages b8f306ad57e0c8f3f15aed0dc809d7e3e8e2eee9)
+c Aug 21 2026 03:29:59
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'f7_64.cnf'
+c opening file to read 'f7_64.cnf'
+c found 'p cnf 430719 10001131' header
+c parsed 10001131 clauses in 8.62 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds    reductions  redundant   irredundant
+c          MB     restarts       trail        variables
+c            level   conflicts       glue           remaining
+c 
+c *  8.62 1177  0 0   0    0    0  0% 0 9917803 347391 81%
+c {  9.72 1221  0 0   0    0    0  0% 0 9917803 347391 81%
+c - 13.73 1221 947 1  10  308  212 35% 14 9917755 347391 81%
+c } 19.27 1508 366 1  69 1001  605 33% 15 9917609 347391 81%
+c [ 19.27 1508  0 1  69 1001  605  0% 0 9917609 347391 81%
+c O 19.42 1510 4021 1  69 1002  606 40% 4 9917609 347391 81%
+c - 41.36 1007 3793 2  70 2106 1532 12% 31 9917576 347391 81%
+c ] 52.58 1212 2172 2  70 3002 2309  9% 31 9917511 347391 81%
+c { 52.59 1212 366 2  70 3002 2309 41% 15 9917511 347391 81%
+c F 52.62 1213 365 2  70 3004 2309 41% 15 9917510 347391 81%
+c - 66.39 1007 179 3 135 4804 2568 22% 15 9917226 347391 81%
+c # 80.61 1359 145 3 200 6005 3348 20% 15 9917005 347391 81%
+c } 91.11 1409 130 3 252 7002 4046 19% 15 9916846 347391 81%
+c [ 91.11 1409 2172 3 252 7002 4046  9% 31 9916846 347391 81%
+c - 110.05 1110 1327 4 253 8401 3593 15% 27 9916712 347391 81%
+c s 131.66 622 972 4 254 9671 4734 16% 25 9916650 347391 81%
+c v 151.97 1300 972 4 254 9671 4734 16% 25 9914851 347391 81%
+c w 154.58 1302 972 4 254 9671 4734 16% 25 9914851 347391 81%
+c e 165.31 846 972 4 254 9671  560 16% 25 9401100 221586 51%
+c s 169.23 875 972 4 254 9671  560 16% 25 9401100 221586 51%
+c 
+c  seconds      reductions   redundant    irredundant
+c           MB      restarts        trail         variables
+c              level    conflicts       glue            remaining
+c 
+c I 183.00 1235 908 4 254 10007  872 24% 25 9401087 221586 51%
+c - 212.73 1161 592 5 256 12896 3152 23% 24 9400913 221586 51%

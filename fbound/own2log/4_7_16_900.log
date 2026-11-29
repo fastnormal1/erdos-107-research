@@ -1,0 +1,2 @@
+K=21, 16860 vars, 167095 clauses, 6223 witnesses, 12621 packets, 6274 path flags, need=[(3, 6)]
+[owner2] F(4,7) at N=16: SAT (1s, K=21, 16860 vars, 167095 clauses, 6223 witnesses, 12621 packets, 6274 path flags, need=[(3, 6)])

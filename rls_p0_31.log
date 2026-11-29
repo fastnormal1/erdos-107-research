@@ -1,0 +1,11 @@
+16 real points, start p0 score 206
+step 3792: p0 score 196 (acc 2)
+step 5730: p0 score 191 (acc 5)
+step 6666: p0 score 176 (acc 13)
+step 6900: p0 score 156 (acc 17)
+step 6995: p0 score 151 (acc 19)
+step 7163: p0 score 146 (acc 20)
+step 32000: cur 156 best 146 acc 352
+step 72000: cur 151 best 146 acc 602
+step 86253: p0 score 141 (acc 748)
+step 100000: cur 156 best 141 acc 943

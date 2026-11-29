@@ -1,0 +1,3 @@
+n=6 N=14: 4988 recorded partitions (0 trivially invalid), 3375 vars, 26309 clauses
+cadical: s UNSATISFIABLE
+LRAT proof checked: 922943 lemmas, empty clause: True  ->  every 14-point signotope without a convex 6-gon has a D'(6) partition

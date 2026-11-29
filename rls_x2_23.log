@@ -1,0 +1,9 @@
+16 real points, start x2 score 206
+step 936: x2 score 186 (acc 1)
+step 1230: x2 score 166 (acc 3)
+step 10815: x2 score 161 (acc 25)
+step 14351: x2 score 151 (acc 53)
+step 15066: x2 score 146 (acc 72)
+step 27029: x2 score 141 (acc 243)
+step 40000: cur 146 best 141 acc 451
+step 86000: cur 146 best 141 acc 1167

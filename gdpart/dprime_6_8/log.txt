@@ -1,0 +1,3 @@
+D'(6) N=8
+it 0 vars 130 1s
+N=8: D'(6) HOLDS (UNSAT after 2 its, 1s)

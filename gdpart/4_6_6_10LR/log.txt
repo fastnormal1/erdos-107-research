@@ -1,0 +1,3 @@
+GD(4,6;6)LR N=10: classes [2, 3, 4], bounds [6, 4, 1], sum 11
+it 0 vars 387 0s
+N=10: COUNTEREXAMPLE at it 1, bits saved

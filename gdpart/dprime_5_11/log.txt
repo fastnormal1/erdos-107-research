@@ -1,0 +1,2 @@
+D'(5) N=11
+N=11: D'(5) HOLDS (UNSAT after 0 its, 0s)

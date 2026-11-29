@@ -1,0 +1,14 @@
+GD(5,7;7) real walk, N=26, classes [2, 3, 4, 5], start dist to target 0
+step 11446 acc 254 tested 200 all GD ok; dist 0 best 0
+step 18688 acc 475 tested 400 all GD ok; dist 0 best 0
+step 24634 acc 697 tested 600 all GD ok; dist 0 best 0
+step 32171 acc 925 tested 800 all GD ok; dist 0 best 0
+step 38054 acc 1144 tested 1000 all GD ok; dist 0 best 0
+step 45452 acc 1372 tested 1200 all GD ok; dist 0 best 0
+step 52397 acc 1591 tested 1400 all GD ok; dist 0 best 0
+step 58925 acc 1812 tested 1600 all GD ok; dist 0 best 0
+step 66286 acc 2053 tested 1800 all GD ok; dist 0 best 0
+step 73286 acc 2278 tested 2000 all GD ok; dist 0 best 0
+step 79260 acc 2495 tested 2200 all GD ok; dist 0 best 0
+step 84969 acc 2714 tested 2400 all GD ok; dist 0 best 0
+step 90966 acc 2939 tested 2600 all GD ok; dist 0 best 0

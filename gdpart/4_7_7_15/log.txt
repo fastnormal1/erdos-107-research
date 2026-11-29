@@ -1,0 +1,14 @@
+GD(4,7;7) N=15: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+it 0 vars 2514 1s
+it 50 vars 5978 63s
+it 100 vars 6239 129s
+it 150 vars 6347 240s
+it 200 vars 6466 365s
+it 250 vars 6508 513s
+it 300 vars 6512 669s
+it 350 vars 6555 826s
+it 400 vars 6590 1005s
+it 450 vars 6608 1192s
+it 500 vars 6620 1403s
+it 550 vars 6630 1652s
+N=15: COUNTEREXAMPLE at it 575, bits saved

@@ -1,0 +1,9 @@
+GD(6,6;6)L N=16: classes [0, 1, 2, 3, 4], bounds [1, 4, 6, 4, 1], sum 16
+it 0 vars 2766 2s
+it 50 vars 5305 127s
+it 100 vars 5607 227s
+it 150 vars 5681 307s
+it 200 vars 5774 396s
+it 250 vars 5815 479s
+it 300 vars 5888 555s
+N=16: COUNTEREXAMPLE at it 309, bits saved

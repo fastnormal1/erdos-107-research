@@ -1,0 +1,4 @@
+dprime n=7: A 16 pts cup<=3, B 16 pts cup<=3, rule 00, N=32
+it 0 vars 5393 clauses 91699 11s
+it 20 vars 12005 clauses 162477 683s
+it 40 vars 13229 clauses 174464 1915s

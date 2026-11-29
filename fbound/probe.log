@@ -1,0 +1,2 @@
+probe m=6 idx=841 opts=['--unsat']: TIMEOUT 1s
+probe m=6 idx=842 opts=['--unsat']: UNSAT 1s

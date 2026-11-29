@@ -1,0 +1,12 @@
+GD(4,7;7) N=12: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=12: HOLDS (UNSAT after 60 its, 16s)
+GD(4,7;7) N=13: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=13: HOLDS (UNSAT after 135 its, 107s)
+GD(4,7;7) N=14: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=14: HOLDS (UNSAT after 325 its, 731s)
+GD(4,7;7) N=15: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=15: COUNTEREXAMPLE at it 575, bits saved
+GD(4,7;7) N=16: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=16: COUNTEREXAMPLE at it 72, bits saved
+GD(4,7;7) N=17: classes [3, 4, 5], bounds [10, 5, 1], sum 16
+N=17: HOLDS (UNSAT after 0 its, 65s)

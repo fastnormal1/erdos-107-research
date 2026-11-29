@@ -1,0 +1,6 @@
+  round 0: hit by [11, 19]  (0 s)
+  round 10: hit by [0, 14]  (3 s)
+  round 20: hit by [8, 18, 19]  (8 s)
+  round 30: hit by [10, 19]  (14 s)
+  round 40: hit by [15, 17, 19]  (35 s)
+N=20: FOUND tau >= 4 after 50 rounds; E=[8, 17, 18, 19] L=[0, 1, 2, 8] #6cups=241

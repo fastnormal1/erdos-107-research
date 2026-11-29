@@ -1,0 +1,6 @@
+F(4,7) at N=16: SAT (1s, 5041 vars 28839 cls)
+F(4,7) at N=17: UNSAT (2s, 6079 vars 37218 cls)
+F(5,6) at N=25: SAT (2s, 19839 vars 185484 cls)
+F(7,5) at N=26: SAT (2s, 25311 vars 236309 cls)
+F(4,7) at N=18: UNSAT (2s, 7249 vars 47299 cls)
+F(6,6) at N=30: SAT (4s, 39105 vars 425615 cls)

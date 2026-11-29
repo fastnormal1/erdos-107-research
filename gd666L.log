@@ -1,0 +1,8 @@
+GD(6,6;6)L N=10: classes [0, 1, 2, 3, 4], bounds [1, 4, 6, 4, 1], sum 16
+N=10: HOLDS (UNSAT after 8 its, 1s)
+GD(6,6;6)L N=11: classes [0, 1, 2, 3, 4], bounds [1, 4, 6, 4, 1], sum 16
+N=11: HOLDS (UNSAT after 17 its, 2s)
+GD(6,6;6)L N=12: classes [0, 1, 2, 3, 4], bounds [1, 4, 6, 4, 1], sum 16
+N=12: HOLDS (UNSAT after 73 its, 13s)
+GD(6,6;6)L N=13: classes [0, 1, 2, 3, 4], bounds [1, 4, 6, 4, 1], sum 16
+N=13: HOLDS (UNSAT after 277 its, 90s)

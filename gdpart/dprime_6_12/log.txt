@@ -1,0 +1,5 @@
+D'(6) N=12
+it 0 vars 722 0s
+it 50 vars 982 4s
+it 100 vars 1085 9s
+N=12: D'(6) HOLDS (UNSAT after 118 its, 10s)

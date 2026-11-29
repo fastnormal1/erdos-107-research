@@ -1,0 +1,4 @@
+32 points: signotope axioms OK; largest subset in convex position = 6 (need < 7)
+cardinality constraints added (6342 vars)
+cadical: s UNSATISFIABLE (145488 clauses, 26s)
+LRAT proof checked: 132251 lemmas, empty clause: True  ->  NO D'(7) partition (30s)

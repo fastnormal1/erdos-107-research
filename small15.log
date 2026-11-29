@@ -1,0 +1,13 @@
+it 0 splits 30 pentagons 226 vars 2765 0s
+it 10 splits 330 pentagons 231 vars 4765 4s
+it 20 splits 630 pentagons 250 vars 4818 9s
+it 30 splits 930 pentagons 245 vars 4823 15s
+it 40 splits 1213 pentagons 275 vars 4823 24s
+it 50 splits 1490 pentagons 202 vars 4823 49s
+it 60 splits 1772 pentagons 333 vars 4823 100s
+it 70 splits 2044 pentagons 342 vars 4823 166s
+it 80 splits 2285 pentagons 325 vars 4823 284s
+it 90 splits 2499 pentagons 368 vars 4823 464s
+it 100 splits 2687 pentagons 296 vars 4823 1531s
+it 110 splits 2896 pentagons 318 vars 4823 3369s
+it 120 splits 3059 pentagons 0 vars 4823 5400s

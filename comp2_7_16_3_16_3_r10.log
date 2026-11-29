@@ -1,0 +1,14 @@
+dprime n=7: A 16 pts cup<=3, B 16 pts cup<=3, rule 00, N=32
+it 0 vars 5512 clauses 90034 5s
+it 20 vars 13708 clauses 148887 107s
+it 40 vars 18956 clauses 186196 231s
+it 60 vars 22671 clauses 212645 384s
+it 80 vars 25831 clauses 234885 558s
+it 100 vars 28128 clauses 250689 767s
+it 120 vars 29995 clauses 265144 918s
+it 140 vars 31692 clauses 276889 1040s
+it 160 vars 33133 clauses 286703 1181s
+it 180 vars 34411 clauses 296050 1300s
+it 200 vars 35519 clauses 303320 1436s
+it 220 vars 36560 clauses 310933 1629s
+it 240 vars 37338 clauses 316244 1866s

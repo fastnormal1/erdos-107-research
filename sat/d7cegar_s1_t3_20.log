@@ -1,0 +1,3 @@
+  round 0: hit by [11, 19]  (0 s)
+  round 10: hit by [0, 14]  (3 s)
+N=20: FOUND tau >= 3 after 14 rounds; E=[15, 16, 18, 19] L=[0, 5, 8] #6cups=58

@@ -1,0 +1,2 @@
+K=35, 90421 vars, 1608272 clauses, 36178 witnesses, 142816 packets, 38200 path flags, need=[(5, 4)]
+[owner2] F(6,5) at N=25: SAT (3s, K=35, 90421 vars, 1608272 clauses, 36178 witnesses, 142816 packets, 38200 path flags, need=[(5, 4)])

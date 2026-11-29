@@ -1,0 +1,4 @@
+start x2 score 1
+step 4982: x2 score 0
+FOUND x2 score 0 at step 4982 -> ../gdpart/ls_x2_4.txt
+done: best 0

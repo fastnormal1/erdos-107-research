@@ -1,0 +1,2 @@
+D'(6) N=16
+N=16: D'(6) HOLDS (UNSAT after 0 its, 0s)

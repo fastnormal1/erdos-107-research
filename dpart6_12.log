@@ -1,0 +1,17 @@
+D(6) on N=12: class bounds [1, 4, 6, 4, 1], sum 16
+it 0 vars 727 0s
+it 20 vars 835 1s
+it 40 vars 927 2s
+it 60 vars 972 3s
+it 80 vars 1004 4s
+it 100 vars 1049 5s
+it 120 vars 1086 6s
+it 140 vars 1114 7s
+it 160 vars 1158 8s
+it 180 vars 1180 9s
+it 200 vars 1217 10s
+it 220 vars 1223 11s
+it 240 vars 1234 12s
+it 260 vars 1254 14s
+it 280 vars 1261 16s
+N=12: UNSAT after 284 partitions -> D(6) holds for all 12-point signotopes (16s)

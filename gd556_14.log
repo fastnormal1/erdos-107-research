@@ -1,0 +1,16 @@
+GD(5,5;6) N=14: classes [1, 2, 3], bounds [4, 6, 4], sum 14
+it 0 vars 4095 6s
+it 50 vars 4095 202s
+it 100 vars 4095 317s
+it 150 vars 4095 440s
+it 200 vars 4095 541s
+it 250 vars 4095 652s
+it 300 vars 4095 766s
+it 350 vars 4095 864s
+it 400 vars 4095 985s
+it 450 vars 4095 1127s
+it 500 vars 4095 1280s
+it 550 vars 4095 1439s
+it 600 vars 4095 1589s
+it 650 vars 4095 1807s
+N=14: HOLDS (UNSAT after 670 its, 2030s)

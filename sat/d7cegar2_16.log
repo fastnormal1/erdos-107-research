@@ -1,0 +1,2 @@
+  round 0: hit by [0, 1, 5] (16 s)
+N=16: UNSAT after 5 rounds (100 s) => tau(6-cups) <= 4 for signotope D7 sets of 16 points

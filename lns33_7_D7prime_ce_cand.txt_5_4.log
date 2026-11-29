@@ -1,0 +1,27 @@
+../gdpart/D7prime_ce_cand.txt: N=32, drop 5, add 6, 100000 trials, seed 4
+trial 0 mode 0 drop [6, 15, 19, 25, 30] newpos [0, 2, 5, 9, 12, 17]: U (25901 vars, 609307 cls, 434167 gon cls, 22s)  {'U': 1, 'S': 0, 'T': 0}
+trial 1 mode 1 drop [9, 10, 11, 12, 13] newpos [8, 9, 10, 13, 14, 15]: U (25901 vars, 584061 cls, 408921 gon cls, 24s)  {'U': 2, 'S': 0, 'T': 0}
+trial 2 mode 2 drop [14, 15, 16, 17, 18] newpos [13, 14, 16, 17, 18, 20]: U (25901 vars, 681603 cls, 506463 gon cls, 30s)  {'U': 3, 'S': 0, 'T': 0}
+trial 3 mode 0 drop [11, 12, 20, 22, 27] newpos [1, 6, 7, 20, 22, 26]: U (25901 vars, 579498 cls, 404358 gon cls, 21s)  {'U': 4, 'S': 0, 'T': 0}
+trial 4 mode 1 drop [8, 9, 10, 11, 12] newpos [7, 8, 9, 12, 13, 14]: U (25901 vars, 586398 cls, 411258 gon cls, 29s)  {'U': 5, 'S': 0, 'T': 0}
+trial 5 mode 2 drop [18, 19, 20, 21, 22] newpos [17, 18, 20, 21, 22, 23]: U (25901 vars, 607743 cls, 432603 gon cls, 29s)  {'U': 6, 'S': 0, 'T': 0}
+trial 6 mode 0 drop [2, 15, 26, 28, 31] newpos [7, 13, 14, 20, 26, 32]: U (25901 vars, 652465 cls, 477325 gon cls, 25s)  {'U': 7, 'S': 0, 'T': 0}
+trial 7 mode 1 drop [26, 27, 28, 29, 30] newpos [26, 28, 29, 30, 31, 32]: U (25901 vars, 610005 cls, 434865 gon cls, 24s)  {'U': 8, 'S': 0, 'T': 0}
+trial 8 mode 2 drop [14, 15, 16, 17, 18] newpos [15, 16, 17, 18, 19, 20]: U (25901 vars, 681603 cls, 506463 gon cls, 27s)  {'U': 9, 'S': 0, 'T': 0}
+trial 9 mode 0 drop [0, 10, 13, 24, 25] newpos [0, 3, 12, 16, 24, 25]: U (25901 vars, 616948 cls, 441808 gon cls, 24s)  {'U': 10, 'S': 0, 'T': 0}
+trial 10 mode 1 drop [25, 26, 27, 28, 29] newpos [26, 27, 28, 29, 30, 31]: U (25901 vars, 595665 cls, 420525 gon cls, 24s)  {'U': 11, 'S': 0, 'T': 0}
+trial 11 mode 2 drop [26, 27, 28, 29, 30] newpos [26, 27, 28, 29, 30, 32]: U (25901 vars, 610005 cls, 434865 gon cls, 29s)  {'U': 12, 'S': 0, 'T': 0}
+trial 12 mode 0 drop [0, 10, 16, 21, 31] newpos [0, 3, 15, 17, 19, 30]: U (25901 vars, 674044 cls, 498904 gon cls, 25s)  {'U': 13, 'S': 0, 'T': 0}
+trial 13 mode 1 drop [25, 26, 27, 28, 29] newpos [24, 25, 26, 28, 29, 30]: U (25901 vars, 595665 cls, 420525 gon cls, 36s)  {'U': 14, 'S': 0, 'T': 0}
+trial 14 mode 2 drop [1, 2, 3, 4, 5] newpos [1, 2, 3, 4, 6, 7]: U (25901 vars, 624754 cls, 449614 gon cls, 25s)  {'U': 15, 'S': 0, 'T': 0}
+trial 15 mode 0 drop [4, 7, 11, 14, 30] newpos [7, 15, 19, 25, 28, 32]: U (25901 vars, 601089 cls, 425949 gon cls, 21s)  {'U': 16, 'S': 0, 'T': 0}
+trial 16 mode 1 drop [22, 23, 24, 25, 26] newpos [22, 24, 25, 26, 27, 28]: U (25901 vars, 578886 cls, 403746 gon cls, 35s)  {'U': 17, 'S': 0, 'T': 0}
+trial 17 mode 2 drop [16, 17, 18, 19, 20] newpos [15, 17, 19, 20, 21, 22]: U (25901 vars, 654080 cls, 478940 gon cls, 25s)  {'U': 18, 'S': 0, 'T': 0}
+trial 18 mode 0 drop [8, 9, 11, 18, 26] newpos [0, 5, 17, 22, 23, 31]: U (25901 vars, 575860 cls, 400720 gon cls, 22s)  {'U': 19, 'S': 0, 'T': 0}
+trial 19 mode 1 drop [4, 5, 6, 7, 8] newpos [3, 4, 6, 7, 8, 10]: U (25901 vars, 571456 cls, 396316 gon cls, 23s)  {'U': 20, 'S': 0, 'T': 0}
+trial 20 mode 2 drop [14, 15, 16, 17, 18] newpos [13, 15, 16, 17, 18, 19]: U (25901 vars, 681603 cls, 506463 gon cls, 36s)  {'U': 21, 'S': 0, 'T': 0}
+trial 21 mode 0 drop [2, 6, 20, 22, 30] newpos [1, 5, 11, 15, 16, 22]: U (25901 vars, 596872 cls, 421732 gon cls, 21s)  {'U': 22, 'S': 0, 'T': 0}
+trial 22 mode 1 drop [17, 18, 19, 20, 21] newpos [16, 18, 19, 20, 21, 23]: U (25901 vars, 615911 cls, 440771 gon cls, 23s)  {'U': 23, 'S': 0, 'T': 0}
+trial 23 mode 2 drop [12, 13, 14, 15, 16] newpos [11, 12, 14, 15, 16, 18]: U (25901 vars, 628790 cls, 453650 gon cls, 23s)  {'U': 24, 'S': 0, 'T': 0}
+trial 24 mode 0 drop [5, 8, 10, 18, 20] newpos [5, 8, 13, 21, 29, 30]: U (25901 vars, 603914 cls, 428774 gon cls, 22s)  {'U': 25, 'S': 0, 'T': 0}
+trial 25 mode 1 drop [6, 7, 8, 9, 10] newpos [5, 6, 8, 10, 11, 12]: U (25901 vars, 586700 cls, 411560 gon cls, 34s)  {'U': 26, 'S': 0, 'T': 0}

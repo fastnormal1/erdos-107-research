@@ -1,0 +1,2 @@
+GD(5,6;7) N=17: classes [2, 3, 4], bounds [10, 10, 5], sum 25
+it 0 vars 3262 1s

@@ -1,0 +1,44 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 22.1.7 (https://github.com/msys2/MINGW-packages b8f306ad57e0c8f3f15aed0dc809d7e3e8e2eee9)
+c Aug 21 2026 03:29:59
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'f7_80.cnf'
+c opening file to read 'f7_80.cnf'
+c found 'p cnf 843679 24646535' header
+c parsed 24646535 clauses in 21.33 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds    reductions  redundant   irredundant
+c          MB     restarts       trail         variables
+c            level   conflicts       glue            remaining
+c 
+c * 21.33 2958  0 0   0    0    0  0% 0 24482215 679359 81%
+c { 24.03 3104  0 0   0    0    0  0% 0 24482215 679359 81%
+c - 32.83 2895 1429 1  10  308  212 32% 14 24482167 679359 81%
+c } 43.19 3482 520 1  69 1001  605 30% 15 24482021 679359 81%
+c [ 43.19 3482  0 1  69 1001  605  0% 0 24482021 679359 81%
+c O 43.53 3485 6309 1  69 1002  606 38% 4 24482021 679359 81%
+c - 94.91 2379 4999 2  70 2341 1731  8% 30 24481970 679359 81%
+c ] 111.72 2872 3404 2  70 3002 2309  8% 31 24481923 679359 81%
+c { 111.72 2872 520 2  70 3002 2309 37% 15 24481923 679359 81%
+c F 111.77 2876 520 2  70 3004 2309 37% 15 24481922 679359 81%
+c - 162.45 2558 206 3 183 5391 2800 18% 15 24481520 679359 81%
+c # 171.89 3170 184 3 197 6004 3229 17% 15 24481427 679359 81%
+c } 182.97 3237 163 3 239 7007 3856 15% 15 24481248 679359 81%
+c [ 182.97 3237 3404 3 239 7007 3856  8% 31 24481248 679359 81%

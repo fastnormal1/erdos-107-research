@@ -1,0 +1,8 @@
+N=16: no 4-cup, no 7-gon; is there always a 10-subset without a 5-cap?
+it 0: 69 good subsets in last X, 8 blocks, 1s
+it 20: 9 good subsets in last X, 155 blocks, 29s
+it 40: 68 good subsets in last X, 292 blocks, 64s
+it 60: 15 good subsets in last X, 441 blocks, 107s
+it 80: 2 good subsets in last X, 569 blocks, 164s
+it 100: 3 good subsets in last X, 689 blocks, 277s
+YES: every such 16-point signotope has a 10-subset without a 5-cap (UNSAT after 116 its, 662s)

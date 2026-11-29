@@ -1,0 +1,6 @@
+rule 00 A=1 c1 B=15 c4 d: it 1380 vars 4974 clauses 48722 2175s
+rule 00 A=1 c1 B=15 c4 dprime: it 0 vars 1936 clauses 30376 1s
+rule 00 A=5 c2 B=11 c3 d: N=16: COUNTEREXAMPLE at it 5, bits saved
+rule 00 A=5 c2 B=11 c3 dprime: N=16: HOLDS for all such compositions (UNSAT after 0 its, 0s)
+rule 00 A=11 c3 B=5 c2 d: it 0 vars 553 clauses 6340 0s
+rule 00 A=11 c3 B=5 c2 dprime: it 20 vars 1084 clauses 8910 8s
