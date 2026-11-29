@@ -6,6 +6,8 @@ The target is `f(n) = 2^(n-2) + 1` for every n ≥ 3. It is open from n = 7 (33 
 
 Nothing here is peer reviewed. Every claim is a computation, and the files below let you rerun it.
 
+**How much is checked.** Only section 1 is checked by the Lean kernel. Everywhere else, "LRAT" means a proof checked by our own C checker `sat/lratcheck.c`, which is not formally verified, and the encodings are argued sound, not proved. "No counterexample found" results without a certificate are marked as such. Large proofs (CNF/LRAT) are not included.
+
 Terminology:
 - **Abstract** means a *signotope*: a 2-colouring χ of the triples a<b<c that is monotone on every 4-tuple. These are the pseudo-configurations, i.e. rank-3 acyclic uniform oriented matroids with an x-order.
 - **Real** means actual points in the plane.
@@ -14,7 +16,7 @@ Terminology:
 
 `WORKLOG-sk.md` is the full working log, in Slovak, with every timing and every dead end.
 
-## 1. The finite step `R1.H1.R1.H2.R1.H2` (6 points out of 17, signotope form): proved locally, too big to submit
+## 1. The finite step `R1.H1.R1.H2.R1.H2` (17-point signotope step, worth 6 points on the site): proved locally, too big to submit
 
 This step of the site's reduction tree says that every signotope on `Fin 17` with apex `g 0 b c = true` has a 6-set with anchored-even parities. Its geometric normalisation (step `...R1.H1`) was merged by @dasante78.
 
@@ -46,7 +48,7 @@ The hypothesis says that a set with no convex h-gon splits into two sets with no
   - The bits are in `half16_counterexample.txt`.
   - `sat/halfcheck.py` checks it independently.
   - 15 more such signotopes are in `ce16/`.
-- The hypothesis holds abstractly for N = 12 (UNSAT after 8 iterations). N = 13–15 were undecided after 90 min.
+- No signotope counterexample exists for N = 12 (CEGAR UNSAT after 8 iterations, no certificate). N = 13–15 were undecided after 90 min.
 - **Real points:** the best real 16-point set we found is `c2best.txt`. It has 0 good splits but still contains 1 convex hexagon.
   - `sat/bfp.py` (biquadratic final polynomials) was inconclusive, so realizability of the counterexamples is open.
   - The closest hexagon-free signotope is more than 18 triple flips away from `c2best`.
@@ -57,13 +59,13 @@ The hypothesis says that a set with no convex h-gon splits into two sets with no
 
 - **D(6) fails for real points.** `gdpart/D6ce_real16.txt` is 16 real points with exact rationals and no convex hexagon, which is extremal.
   - It has no D(6) decomposition.
-  - `sat/verify_real.py` checks the geometry, and an LRAT proof (`sat/verify_dpart.py`) checks the non-existence of the decomposition.
+  - `sat/verify_real.py` checks the geometry, and an LRAT proof (`sat/verify_dpart.py`, our checker) shows the non-existence of the decomposition.
 - **D(7) fails for signotopes.** `gdpart/D7ce_rev.txt` has 32 points, is 7-gon free and has no D(7) decomposition (LRAT, 6.36 M lemmas).
   - It is built by composing CE16 with its mirror.
   - GD(4,7;7) fails abstractly at N = 15 and N = 16 (`gdpart/4_7_7_15/ce.txt` and `gdpart/4_7_7_16/ce.txt`).
 - **D'(n)** allows "flipped" classes (cup and cap bounds swapped). **D'(7) fails for signotopes.**
   - `gdpart/D7prime_ce_cand.txt` is 32 points, minimal (every 31-point deletion has a D' decomposition), with an LRAT-verified non-existence proof.
-  - D'(6) holds abstractly up to N = 14.
+  - D'(6): no signotope counterexample up to N = 13 (LRAT) and N = 14 (CEGAR only, no certificate).
 - **Also refuted** (counterexamples are in the folders named after each script):
   - top cut (`tsplit`);
   - one- and two-sided peeling (`peel`);
@@ -71,29 +73,29 @@ The hypothesis says that a set with no convex h-gon splits into two sets with no
   - greedy first-fit;
   - x-interval decompositions (`ipart`, fail at n = 6);
   - Pascal vertical cuts (`xcut`).
-- **Holds:** decomposable ("A far below B") sets satisfy GD (a short proof is in the log). The Baek–Balko blow-up constructions for k = 7 and k = 8 have D decompositions.
+- **Holds:** decomposable ("A far below B") sets satisfy GD (informal argument in the log, not checked). The Baek–Balko blow-up constructions for k = 7 and k = 8 have D decompositions.
 
-Consequence: a decomposition-style proof of ES(7) must use geometry (realizability). A pure signotope argument of this shape cannot work.
+Consequence: none of these decomposition shapes works for signotopes, and D(6) fails even for real points. A decomposition-style proof of ES(7) would need a different shape, and for D'(n) it would have to use geometry.
 
 ## 4. The 33-point probe (n = 7)
 
 - `sat/extend1.py`: none of the 7-gon-free 32-point signotopes tested (D7ce_rev, D7prime_ce_cand, x2x2) extends by one point. All 33 x-positions are UNSAT in 20–30 s.
 - `sat/lns33.py`: dropping r points and re-adding r + 1, up to r = 10, was always UNSAT.
-- **Direct cube-and-conquer estimate for n = 7** with our encoding (53 k variables, 597 k clauses): **at least 3 281 CPU-days**.
+- **Direct cube-and-conquer estimate for n = 7** with our encoding (53 k variables, 597 k clauses): **roughly 3 281 CPU-days** (a rough extrapolation from sample cubes).
 
 ## 5. Toward improving ES(7) ≤ 81 (Schroeder 2026)
 
-Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5 = 30.
+Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5 = 30. Notation: F(a,b) is the largest 7-gon-free signotope with no a-cup and no b-cap; Schroeder's M7(5;6) corresponds to F(6,5).
 
 - **State ("owner") encoding** `sat/own2.py`: points become their down-set states (Moshkovitz–Shapira).
-  - **M7(5;6) ≤ 25 (Schroeder Thm 5.2) holds for *every* 2-colouring of triples**, with no signotope axioms at all (PK=0).
+  - **Our state encoding finds no 2-colouring of triples that breaks M7(5;6) ≤ 25 (Schroeder Thm 5.2)**, with no signotope axioms at all (PK=0). Caveats: the encoding's soundness is argued, not proved; the LRAT check uses our unverified checker; the statement may already follow from Moshkovitz–Shapira, and we have not checked novelty.
   - It is UNSAT in 818 s, with an LRAT proof of 1.30 M lemmas checked by `sat/lratcheck.c`.
   - The 275 MB proof is not included. Regenerate it with `own2.py 6 5 26 ... PK=0`.
   - F(4,7) = 16 abstractly.
 - **Schroeder Thm 4.3** says 5 points meet every 6-cup of a D7 set. Proving that **4 points suffice** would give D7 ≤ 29 and **ES(7) ≤ 80**.
-  - **This is false combinatorially.** `sat/d7tau5_N22_sig.txt` is a D7 *signotope* on 22 points whose 6-cups need 5 points to pierce. It was found by `sat/d7cegar2.py` and verified by `sat/d7verify.py`.
+  - **This is false for signotopes.** `sat/d7tau5_N22_sig.txt` is a D7 *signotope* on 22 points whose 6-cups need 5 points to pierce. It was found by `sat/d7cegar2.py` and verified by `sat/d7verify.py`.
   - For arbitrary colourings τ = 5 already at N = 19 (`sat/d7tau5_N19.txt`).
-  - For signotopes τ ≤ 4 up to N = 16.
+  - No signotope with τ = 5 was found up to N = 16 (no certificate).
   - The helper lemmas such a proof would use are refuted too (`sat/d7lemma*.py`, `sat/d7lemE6.py`).
   - **Open:** does τ ≤ 4 hold for real points? `sat/realize_lp2.py` (alternating LPs) could not draw the witness, but it also fails on random D7 signotopes with 12 or more points, so this is inconclusive.
 - **Brute force:** re-proving even the known bounds did not finish in about 2 h (own2 D7@31 and C7@50), so D7@30 and C7@49 (new records) are out of reach this way.
