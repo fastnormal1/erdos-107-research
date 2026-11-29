@@ -106,6 +106,18 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
   - a hitting-set bound (`sat/etvhit.py`);
   - disjoint unoccupiable state circuits (`sat/circuits.py`).
 
+## 5b. Baek's Conjecture 5 (interweaved laced cups): no counterexample up to n = 7
+
+Baek's Conjecture 5 is from his Erdős–Tuza–Valtr paper. It says that every 4-cap-free, n-cup-free set of C(n−1,2)+k points contains k mutually interweaved laced (n−1)-cups (Definitions 4.4 and 4.5). He proved it for k ≤ 2 (Thm 5.10).
+
+- **Tools.** `sat/baek5.py n k` makes one SAT call for "a signotope with no 4-cap, no n-cup and no k such cups". `sat/baekcheck.py` re-checks any witness by brute force.
+- **Result: UNSAT for every k ≤ n−1 with n ≤ 7**, up to N = 21 points. So the conjecture holds for signotopes in these cases, and therefore also for real points.
+  - All n ≤ 6 and (n,k) = (7,3), (7,4) have LRAT proofs, checked by our checker.
+  - (7,5) and (7,6) rely on CaDiCaL alone (97 s and 124 s).
+  - Logs are in `sat/baek/`.
+- **Sanity check.** Forbidding k+1 cups instead is SAT. The brute-force checker finds exactly k such cups in that witness for (n,k) = (5,2), (5,3), (6,3) and (7,3). So in these cases the size C(n−1,2)+k does not force k+1.
+- **Limit.** n = 8, k = 3 (24 points) timed out after 15 min.
+
 ## 6. Pitfalls we hit (so nobody repeats them)
 
 - The derived anchored orientation r_v(x,y,z) = even(v,x,y,z) is **not** monotone: 16 of the 62 signotopes on 5 points break it. Chain encodings in r_v (`sat/gen2.py`) are therefore unsound.
