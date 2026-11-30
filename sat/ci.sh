@@ -19,8 +19,10 @@ else
   git -C "$W" remote add origin "https://x-access-token:$OMA_TOKEN@github.com/$FORK.git"
   # The fork's branch oma-base is set to upstream main (same object network), so a push sends only the new objects.
   S=$(gh api "repos/$UP/git/ref/heads/main" --jq .object.sha) || { echo "cannot read upstream main"; exit 1; }
-  gh api -X PATCH "repos/$FORK/git/refs/heads/oma-base" -f sha="$S" -F force=true > /dev/null 2>&1 ||
-    gh api -X POST "repos/$FORK/git/refs" -f ref=refs/heads/oma-base -f sha="$S" > /dev/null || { echo "base ref failed"; exit 1; }
+  # Moving the branch over upstream commits that change .github/workflows needs the token scope "workflow".
+  E=$(gh api -X PATCH "repos/$FORK/git/refs/heads/oma-base" -f sha="$S" -F force=true 2>&1 > /dev/null) ||
+    gh api -X POST "repos/$FORK/git/refs" -f ref=refs/heads/oma-base -f sha="$S" > /dev/null 2>&1 ||
+    { echo "base ref failed: $E"; exit 1; }
   echo "base $S"
   export OMA_FETCH="-q --depth 1 --filter=blob:none origin +refs/heads/oma-base:refs/remotes/base/main"
 fi
