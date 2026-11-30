@@ -9,7 +9,9 @@ TMP = os.path.join(os.environ.get('TEMP', '.'), 'etvsplit_%d.cnf' % os.getpid())
 def solve(cls, nv, seed=0):
     with open(TMP, 'w') as f:
         f.write(f'p cnf {nv} {len(cls)}\n'); f.write(''.join(' '.join(map(str, c)) + ' 0\n' for c in cls))
-    r = subprocess.run([CAD, '-q', f'--seed={seed}', TMP], capture_output=True, text=True)
+    to = float(os.environ['SOLVE_TIMEOUT']) if os.environ.get('SOLVE_TIMEOUT') else None
+    try: r = subprocess.run([CAD, '-q', f'--seed={seed}', TMP], capture_output=True, text=True, timeout=to)
+    except subprocess.TimeoutExpired: raise RuntimeError(f'cadical: no answer within {to} s')
     # 20 = UNSAT; anything else (killed solver, timeout) must not be read as UNSAT
     if r.returncode == 20: return None
     if r.returncode != 10: raise RuntimeError(f'cadical exit {r.returncode}: no answer')

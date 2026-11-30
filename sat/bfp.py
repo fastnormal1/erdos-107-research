@@ -52,6 +52,6 @@ def bfp(N, chi, pts=None):
     pts_used = set().union(*(set(R[r][2]) for r in sup))
     return ok, pts_used, f'certificate: {len(sup)} relations, exact check {"ok" if ok else "FAILED"}'
 if __name__ == '__main__':
-    N = int(sys.argv[1]); chi = chi_of(N, open(sys.argv[2]).read().strip())
+    N = int(sys.argv[1]); chi = chi_of(N, ''.join(open(sys.argv[2]).read().split()))
     nonreal, used, msg = bfp(N, chi)
     print('NON-REALIZABLE' if nonreal else 'inconclusive', '|', msg, '| points involved:', sorted(used) if used else '-')

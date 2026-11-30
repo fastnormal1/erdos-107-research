@@ -102,7 +102,27 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
   - **Reformulation.** D7 ≤ 29 ⇔ no 30-point D7 set has ≥ 5 endpoints of 6-cups (with ≤ 4 endpoints, delete them). `sat/d7e5.py` encodes this; 18–26 points are SAT in ≤ 1 s, 27 points take > 5 min, as hard as plain D7 at 27.
   - **Dead end.** "Removing e2…e5 leaves a set whose 6-cups all start at one right root, so ≤ 25 points" is false even for signotopes: `sat/d7q.py` Q_1(26) is SAT (`sat/d7q1_N26.txt`). The two-root and three-root versions Q_2(27), Q_3(27) time out at 5 min.
   - **Searching real points.** `sat/d7anneal.c` (simulated annealing on coordinates, checked exactly by `sat/pts2bits.py` + `sat/d7verify.py`) finds valid D7 point sets up to 22–24 points but only with τ ≤ 3. `sat/d7lp.py` (fixed abscissae, so realizability is an LP in the ordinates; Farkas certificates block ≤ N+1 triples) found no τ = 5 model within 3 × 280 s.
+  - **A real D7 set with τ = 4 exists.** The 16-point signotope `sat/d7tau4_N16_s1.txt` (endpoints `[7,13,14,15]`) is realized by the integer points `sat/d7tau4_N16_points.txt` (`sat/realx.py`: random abscissae, then an LP in the ordinates; `sat/pts2bits.py` gives back the same order type, `sat/d7verify.py`: D7, τ = 4). So for real points the maximum of τ is 4 or 5, and B + τ can give at best D7 ≤ 29. This set is nearly saturated: no D7 extension by a point at either end, and at most 18 points in the interleavings tried.
   - **Open:** does τ ≤ 4 hold for real points? If yes, D7 ≤ 29 and ES(7) ≤ 80.
+- **New route: a Move Lemma in Thm 3.2 (joint compatibility of H and R).** Here S avoids a 6-cap and a convex 7-gon, U = {p(x) > x}, L = {p(x) < x}, G ⊆ U are the junction points of U, H = L ∪ G (C7 class) and R = U \ G (D7 class). A move is valid if x ∈ R gives a 6-cup-free H + x, or h ∈ H gives an R + h with no 5-cap and no junction point. Both classes are hereditary for 6-caps and 7-gons.
+  - **Move Lemma (conjecture):** every such S has a valid move. Then |S| = 79 is impossible: it forces |H| = 49 and |R| = 30, and a move gives a 50-point C7 set or a 31-point D7 set. So **Move Lemma ⇒ Q7 ≤ 78 ⇒ ES(7) ≤ 80**. Only the case with ≥ 5 six-cup endpoints in R is needed (|R| = 30 > 25 + 4).
+  - Failure modes:
+    - No 6-cup starts in L or ends in G, and a 6-cup that starts in G ends in R. So x ∈ R fails only through (g,h,h,h,h,x) with g ∈ G, or (x,h,h,h,h,l) with l ∈ L.
+    - A 5-cap never ends in U. So h fails only through a 5-cap (r,r,r,r,h) with h ∈ L, or through a junction.
+  - **SAT evidence** (`sat/xfer.py`, x-ordered signotopes, exact U/L/G/R, every point forced to fail, checked by `sat/xfercheck.py`):
+    - UNSAT for N = 14, 16 and 18 (`ALLR=1 BOTH=1`).
+    - UNSAT for N = 20 when R has ≥ 5 endpoints (`E5=1`, four cubes `UFIX`).
+    - The general failure test (`RGEN=1`, any 6-cup in H + x) agrees.
+    - Already "some x ∈ R or some h ∈ L moves" holds for N ≤ 18 (`HKIND=L`).
+  - **Margin** (`EXC=k`), the least number of valid moves:
+    - 3 for N ≤ 14;
+    - 2 for N = 15–17, namely point 0 into H and point N−1 into R;
+    - 4 at N = 18 with ≥ 5 endpoints.
+  - Restricting the moves fails: x = 0 alone, x = max R alone and h = N−1 alone are each SAT.
+  - **Dead end:** moving only endpoints of 6-cups of R fails at N = 20 (`sat/xfer_ALL_N20_caseB.txt`, case B), while other points of R still move there.
+  - **Wanted:** a proof for all N, or a counterexample with ≥ 5 endpoints. Useful facts:
+    - every point strictly between the ends of a 6-cup lies below its chord (otherwise a 3-cap closes a 7-gon);
+    - a 5-cap c1…c4,h admits no 4-cup from c1 to h.
 - **Brute force:** re-proving even the known bounds did not finish in about 2 h (own2 D7@31 and C7@50), so D7@30 and C7@49 (new records) are out of reach this way.
 - **Refuted proof shapes for the Erdős–Tuza–Valtr maximal layer:**
   - local split rules (`sat/etvrule.py`);

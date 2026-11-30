@@ -71,7 +71,9 @@ HF = os.environ.get('HITS')
 if HF and os.path.exists(HF):
     for line in open(HF):
         if line.strip(): extra += avoid({int(x) for x in line.split()})
+DL = time.time() + float(os.environ.get('DEADLINE', 1e9))
 for r in range(R):
+    if time.time() > DL: print(f'N={N}: deadline after {r} rounds', flush=True); break
     val = solve(cl + extra, nv, r)
     if val is None:
         print(f'N={N}: UNSAT after {r} rounds ({time.time() - t0:.0f} s) => tau(6-cups) <= {t - 1} for signotope D7 sets of {N} points', flush=True); break
