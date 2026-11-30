@@ -59,9 +59,9 @@ def actions_took_over():
     except Exception: return False
 
 def cycle(trees, dry):
-    have = on_main(); onfork = branches(); n = 0
+    have = on_main(); onfork = branches(); n = 0; bad = 0
     if dry: have |= set(os.environ.get('OMA_ASSUME', '').split())     # dry test: parents taken as merged
-    if onfork is None: log('cannot list fork branches, next cycle'); return 0
+    if onfork is None: log('cannot list fork branches, next cycle'); return 0, 1
     for tree in trees:
         done = sent(tree); fails = 0
         for r, rel, step, parent in sorted(rows(tree)):
@@ -79,10 +79,10 @@ def cycle(trees, dry):
                         o.write(f'{rel}\t{m.group(0)}\t{datetime.datetime.now().isoformat(timespec="minutes")}\n')
                 n += 1; fails = 0
             elif not dry:
-                fails += 1
+                fails += 1; bad += 1
                 if fails >= 3: log(f'{tree}: 3 failures in a row, next cycle'); break
             time.sleep(SPACING)
-    return n
+    return n, bad
 
 if __name__ == '__main__':
     a = sys.argv[1:]; once = '--once' in a; dry = '--dry' in a; every = 20
@@ -91,7 +91,7 @@ if __name__ == '__main__':
     while True:
         if not CI and not once and actions_took_over():
             log('GitHub Actions run has taken over (secret set, last scheduled run succeeded): stopping'); break
-        n = cycle(trees, dry)
-        log(f'cycle done, {n} filed')
-        if once: break
+        n, bad = cycle(trees, dry)
+        log(f'cycle done, {n} filed, {bad} failed')
+        if once: sys.exit(1 if bad else 0)
         time.sleep(60 * every)
