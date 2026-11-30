@@ -1,0 +1,31 @@
+name: advance
+# Files each step of the Erdős 107 trees (trees/*) as a pull request to lefttosolve2/open-math-agents once its parent
+# reduction is merged there (sat/ci.sh -> sat/advance.py -> sat/submit.sh).  Needs the repository secret OMA_TOKEN.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run: no lease, no push, no pull request (1 = yes)'
+        default: '1'
+      assume:
+        description: 'Dry run only: reduction files taken as merged (space separated)'
+        default: ''
+concurrency:
+  group: advance
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  advance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: File every step whose parent is merged
+        env:
+          OMA_TOKEN: ${{ secrets.OMA_TOKEN }}
+          DRYRUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
+          ASSUME: ${{ inputs.assume }}
+        run: bash sat/ci.sh
