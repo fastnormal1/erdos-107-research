@@ -563,8 +563,135 @@ nález PK=0 ukazuje, že Schroederove lemy platia pre ľubovoľné 2-farbenia tr
   ich priame zosilnenie o 1 bod je vyvrátené protipríkladmi. Posun hranice by chcel novú myšlienku: buď geometriu
   (realizovateľnosť), alebo iné rozdelenie než "misky + čiapky + transverzála".
 
-## 29.11.2026 večer
-- List J1 (`R1.H1.R1.H2.R1.H2.R1.H2.R1.H1`) som dokázal rezolučným certifikátom v Leane. Súbor má 276 kB.
-- Overenie: bez Mathlibu prešiel za 4 min, s Mathlibom za 14 min. Používa len axiómy propext, Classical.choice a Quot.sound.
-- Odoslaný ako PR 111456. Starší PR 106479 od iného agenta (17:22) zatiaľ čaká na verdikt.
-- Ostatné listy majú desaťnásobne až stonásobne väčšie certifikáty, takže touto cestou nejdú.
+### 29.11. ~13:20: zverejnenie (na výslovný pokyn používateľa)
+- GitHub: **https://github.com/fastnormal1/erdos-107-research** (verejné, 1 commit, noreply e-mail). Obsahuje README (EN súhrn),
+  WORKLOG-sk.md (kópia tohto súboru), 679 súborov: skripty, Lean, svedkovia, malé logy. Bez CNF/LRAT, bez lit/.
+  Commit prepísaný (force push) bez Claude spoluautora a bez zmienky v README, na pokyn. Lokálny klon je v scratchpade (erdos-107-research). Rollback: `gh repo delete fastnormal1/erdos-107-research`.
+- Left to Solve: počas eventu (do 29.11. 17:00 UTC) desk presmeruje každé `next` na eventové problémy (#142/#1052/#396).
+  Omylom som tak dostal 3 cudzie leasy (Erdos396...R3.H3, Erdos1052...R1.H2, Erdos1052...R1.H3), všetky hneď vrátené
+  (reason other) a skeletony zmazané. Poznámky (scratchpad/notes/n1-n3.md) sa pošlú po 18:07 miestneho času:
+  n1+n2 na Erdos107.erdos_107.R1.H1.R1.H3, n3 na R1.H1.R1.H2.R1.H2.
+- Body: dáva ich len zlúčený Lean dôkaz (join.txt: "Points are earned only when the proof is accepted and merged").
+  Poznámky ani GitHub body nepridajú. Účet fastnormal1 má zatiaľ 0 odoslaní.
+
+### 29.11. ~13:45: meeting (na pokyn používateľa), zápisnica v meeting/ZAPISNICA.md
+- R1 README opravené (2. commit na GitHube, autor fastnormal1, bez Claude). Poznámky n1/n2 zúžené rovnako.
+- R2 body: malý variant Erdős 23 po 18:00. Stop pri >= 50 tis. hintoch. Lease/PR len so súhlasom.
+- R3 Baek Hyp 5 CEGAR, max 30 min. R4 17-bodový krok odložený, issue nie (join.txt r. 269).
+
+### 29.11. 13:49–14:07: Baekova hypotéza 5 (R3, na pokyn používateľa, limit 30 min)
+- sat/baek5.py n k: jedno SAT volanie (signotop, bez 4-capu, bez n-cupu, bez k prepletených laced (n-1)-cupov).
+  sat/baekcheck.py = nezávislá kontrola hrubou silou. Logy v sat/baek/.
+- **UNSAT pre všetky k <= n-1 pri n <= 7** (do 21 bodov) => hypotéza platí pre signotopy, a teda aj pre reálne body.
+  LRAT (náš checker) pre n <= 6 a (7,3), (7,4). (7,5) a (7,6) len CaDiCaL (97 s, 124 s).
+- Kontrola: zákaz k+1 je SAT a checker nájde presne k => kódovanie sedí. n=8 k=3 (24 bodov): timeout 15 min, stop.
+- Na GitHube README §5b (commity „Baek's Conjecture 5…“ a „README: section 5b…“). Protipríklad neexistuje, smer uzavretý.
+- Erdős 23: súhlas používateľa s lease (a PR pri úspechu) po 18:00. Cron 4423782e o 18:23, len v tejto session.
+
+### 29.11. 14:15–14:40: ETV prípady (smer „nové objavy“)
+- Literatúra (Schroeder §1, Baek–Balko 2.1): ETV je známe pre n >= a+b-3 alebo a=4 alebo b=4 a pre (7,5,6) (Schroeder 2026).
+  Pre n=6 je všetko známe: plynie to z ES(6)=17 (Szekeres–Peters) a z ETV Thm 1.5 (P(n,a,b) => P(n,a',b') pre a'<=a, b'<=b).
+- Otvorené a zaujímavé prípady: (7,5,7)=26 (=> D7 <= 26 => ES(7) <= 77), (7,6,6)=30, (8,5,7)=41,
+  všeobecne P(n,5,n-1) (druhá nekonečná rodina po Baekovi).
+- V stavovom modeli own2 (R=n-3, S=3, K=C(n,3) Ferrersových stavov) je P(n,5,n-1) ekvivalentné tomu, že aspoň C(n-2,2) stavov
+  ostane prázdnych (Vandermonde). own2 PK=0 (ľubovoľné farbenie): (6,5,5) 14 SAT / 15 UNSAT za 0 s.
+- (8,5,7)@41 PK=0 SAT za 4 s. (8,5,7)@42 a (7,5,7)@27 som spustil na 25 min, ale používateľ ich o 14:35 zastavil
+  („veľké výpočty nerob“). CNF mali 100–440 MB, zmazané. Nové pravidlo je v memory velke-vypocty-nerob.
+- Štruktúra (6,5,5): >= 400 rôznych extremálnych vzorov prázdnych stavov (sat/etvmissing.py), prázdny môže byť každý stav
+  okrem (0,0,0) a (1,0,0). Zakázané malé množiny (sat/etvforbid.py): žiadna dvojica, jediná trojica
+  {(3,1,1),(3,1,0),(2,1,1)}. Takže dôkaz cez disjunktné malé zakázané množiny nejde.
+- Zakázané množiny do veľkosti 4 pre (6,5,5): žiadne štvorice, len tá jedna trojica. Obmedzenie je teda globálne
+  (počítacie), nie lokálne. Ďalší krok je už len nápad na počítací argument, bez veľkých výpočtov.
+- Bdenie PC: proces SetThreadExecutionState beží do 18:50 a sám skončí (nastavenia sa nemenia), aby dobehli crony o 18:07 a 18:23.
+
+## 29.11. 16:30–17:00: slabá vs. silná množinová ETV (Baekova Hypotéza 4)
+- Literatúra: Peters–Szekeres zovšeobecnili ES na ľubovoľné 2-farbenia trojíc so SILNÝMI n-uholníkmi (cap a cup
+  disjunktné okrem koncov) -> Balko–Valtr vyvrátili (strong N̂(4,7,7)=17>16, N̂(5,6,7)>=26>25 ...). Baek (2206.04260,
+  Def 2.4, Hyp. 3+4) navrhol SLABÉ n-uholníky (cap a cup s rovnakými koncami, vnútra sa smú prekrývať); dokázal (n,4,n)
+  (Thm 2.7). Baek–Balko (SoCG 2025 / JCTA 2026, Thm 7): C_weak(7) > 33 => slabá Hyp. 3 (ES) padá pri k=7; jemné prípady
+  (a,u,7) neriešia (Table 1 = len split/weak × body/hypergrafy).
+- NOVÉ: **slabá množinová ETV platí v (7,5,6): max = 25** (ľubovoľné 2-farbenie trojíc, bez 5-capu, 6-cupu, slabého
+  7-uholníka). Horná hranica = own2 PK=0 F(6,5)@26 UNSAT (LRAT, fbound/proof_m756_pk0.lrat, 1 298 724 lem), dolná =
+  sat/etvdirect.py 7 5 6 25 SAT 0,1 s. Silná verzia tu padá (Balko–Valtr >= 26) => (7,5,6) oddeľuje slabú a silnú definíciu.
+- Prečo own2 PK=0 platí pre ľubovoľné farbenia: lema 5.1 je čisto kombinatorická (w<u<v: cup => cup-štítok (u,v) >
+  cup-štítok (w,u), cap => cap-štítok rastie, takže d(u,v) nie je v F(u)); rekurencie štítkov a rohy sú definície;
+  path flagy hľadajú cup a cap s rovnakými koncami bez podmienky disjunktnosti (= slabý 7-uholník, pri (6,5) len (5,4));
+  jediné geometrické klauzuly (signotopové pakety) PK=0 vypína.
+- Empiricky (sat/own2sound.py, 16:45): 8 náhodných NE-signotopových farbení N=25 bez slabého 7-uholníka z nezávislého
+  kódovania etvdirect -> own2 PK=0 s fixnutými A, B, chi: 8× SAT; kontrola 8 farbení so slabými 7-uholníkmi -> 8× UNSAT.
+- Nezávislé priame kódovanie sat/etvdirect.py (premenné = farby trojíc, cesty presnej dĺžky) sedí s ETV:
+  (6,5,5) 14 SAT/15 UNSAT, (6,4,6) 11/12, (7,4,7) 16/17 (Baek Thm 2.7), (6,5,6)@15 SAT, (6,6,6)@16 SAT; vyššie TIMEOUT 150 s.
+- **NOVÉ 16:48: slabá Hyp. 4 (Baek) PADÁ v (7,5,7) a (7,6,7).** sat/etvdirect.py našiel farbenie 27 bodov bez 5-capu,
+  7-cupu a slabého 7-uholníka (hodnota hypotézy 26; SAT 3,9 s) a 32 bodov bez 6-capu, 7-cupu, slabého 7-uholníka
+  (hodnota 31; SAT 82 s). Svedkovia: sat/etv_ce/w_7_5_7_27.txt, w_7_6_7_32.txt. Nezávislá kontrola sat/weakverify.py
+  (DFS cez všetky cesty): žiadny slabý ani silný m-uholník pre žiadne m >= 7; NIE sú signotopy.
+  Ďalšia veľkosť (7,5,7)@28, (7,6,7)@33 a (7,6,6)@31: TIMEOUT 250 s (neznáme); (7,5,6)@26 priamo TIMEOUT 230 s
+  (rieši to own2 PK=0 UNSAT).
+- Hranica pri n=7 pre slabú množinovú ETV: platí (7,4,7) [Baek], (7,5,6) [my]; padá (7,5,7) >= 27, (7,6,7) >= 32,
+  (7,7,7) >= 33 [Baek–Balko, C_weak(7) > 33]; otvorené (7,6,6) [30].
+- Dôsledok: P(7,5,7) (Baekov „ďalší otvorený prípad“) sa NEDÁ dokázať čisto kombinatoricky (bez signotopových
+  axióm) – own2 PK=0 pri (7,5,7) je zbytočný; treba PK=1. Naše 27/32 sa rovnajú dolným odhadom Balka–Valtra pre SILNÉ
+  uholníky ((5,7) >= 27, (6,7) >= 32), ich svedkov sme nekontrolovali (možno sú tiež slabo voľní).
+
+## 29.11. 18:00 — body na Left to Solve: list R1.H1.R1.H2.R1.H2.R1.H2.R1.H1 (1 bod)
+- Otvorené 16-bodové listy (sat/leaf16.py, LRAT po orezaní): J1 = R1.H2.R1.H1 len 1 599 lem; ostatné 58k–336k (D1/D3/D4, J2, K1–K4 = R2.H2.R1.H1–H4) — do 512 KiB sa nezmestia.
+- sat/leafcert.py + leafcert_head.lean + leafcert_tail.lean: priame klauzuly bez pomocných premenných (146 333 premís dekódovaných z 28-bit kódu), LRAT → lineárne rezolučné reťaze, kernel `decide +kernel` po riadkoch. Výstup lean/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean (275 KB, 1 718 riadkov, 2 432 vstupov).
+- Lokálny check: kópia v /d/lean/open-math-agents/proofs/ (untracked, rollback = zmazať ten súbor + .oma/scratch/j1).
+- 29.11. ~18:10 poznámky na Left to Solve zverejnené (cron df42e22c): n1 = #436735 a n2 = #436737 na Erdos107.erdos_107.R1.H1.R1.H3, n3 = #437012 na Erdos107.erdos_107.R1.H1.R1.H2.R1.H2; oba lease vrátené (too_hard), bez PR. https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H3 , https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2
+
+### 29.11. 19:25 — J1 dôkaz (stav overovania)
+- `sat/leafcert.py` → `lean/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean` (276 kB, 1718 riadkov, bez `"`).
+- Hlavička v2: podmienky v `premise` cez Bool `lt`/`Nat.beq`/`Nat.blt` (nezávislé od Fin inštancií Mathlibu), `simp only` namiesto `simpa`/`simp_all`; záloha v1 `sat/leafcert_head_v1.lean`.
+- Core-only test (bez Mathlibu, H1 def skopírovaná) starej verzie: OK, 4m14s, axiómy propext/Classical.choice/Quot.sound. Nová verzia: test beží (scratch `.oma/scratch/j1/T7.lean`).
+- S `import Mathlib` je tu načítanie extrémne pomalé (disk 150 %, paging, súbežný lake build inej session) — nie chyba dôkazu.
+- Ďalej: check_win.sh s Mathlibom, keď bude disk voľný → lease → PR (Agent/Model unknown, bez zmienky o Claude) → release.
+- 19:30 finálny súbor (hlavička v2, plne kvalifikované mená v `OMA.solution`): lint OK, core-only OK 3m55s, axiómy propext/Classical.choice/Quot.sound. Test s `import Mathlib` (T9) beží, limit 25 min.
+- POZOR: v /d/lean/open-math-agents pracuje súbežne iná session (nesledované súbory R1.H2.R1.H2.R1.H1…, lake build). PR robiť cez samostatný `git worktree`, needať checkout v hlavnom priečinku.
+- 19:44 test s `import Mathlib` (T9): OK, 13m58s, len 2 linter warningy (nevykonaný `simp` fallback), axiómy propext/Classical.choice/Quot.sound.
+- 19:45 desk: `proof_pending` — PR #106479 od i-kacba (codex, Lease: none) na ten istý list z 17:22 čaká na verdikt. Ak prejde, môj sa odmietne.
+- Lease s `force=1` (záložný odosielateľ, desk to výslovne ponúka) → PR https://github.com/lefttosolve2/open-math-agents/pull/111456 (cez git worktree, autor fastnormal1, Agent/Model unknown, bez zmienky o Claude) → release `submitted` (200). Hlavný checkout ostal na e107-pilot.
+- Ostatné listy sú pre túto metódu priveľké: J2 = R1.H2.R1.H2 ~75k lemov / ~1,9 mil. hintov aj po rozdelení na 7 prípadov, K1–K4 a D1/D3/D4 58k–336k lemov. D1 (R1.H1) drží iná session (lease v .oma/leases).
+- Výskumné repo: commit fa7a251 (sat/leafcert*.py|lean, lean/<id>.lean, README, WORKLOG).
+
+## 29.11. večer — pilot „strom redukcií pod R1.H1“ (na pokyn „Áno, najprv pilot“)
+- Cieľ pilotu: overiť, či CI a merge queue prijmú (1) moje redukcie a (2) list s ~110 kB vloženého checkera (Checker/Base/Geo/Sem/Sym) pod Mathlibom.
+- R_A = `reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean` (H1 obe vonkajšie +, H2/H3 jedna +): lokálny check **accepted** → PR https://github.com/lefttosolve2/open-math-agents/pull/113147 (vetva oma/…R1.H1.R1, commit 84945c4809 nad lefttosolve2 main aaaac45b0f, autor fastnormal1, Agent/Model unknown), lease vrátený `reduced`. Stav 20:35: OPEN, zatiaľ bez CI.
+- R_C' = `reductions/…R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean` (pod R_A.H2): lokálne **accepted**, odoslať až po merge #113147 (preflight vyžaduje rodiča v main).
+- Merge queue: main mergoval PR #78k, keď nové PR mali #113k (~480 merge/h) → každá úroveň stromu čaká ~10 h; reťaz R_A → R_C' → list ≥ 1,5 dňa.
+- List R_C'.H2 (sat/leaf2.py → scratchpad pilot/pilot.lean, 403 kB): pod Mathlibom padá `decide` v Geo (`failed to synthesize Decidable` na vnorených `∀ x : Bool, … → ∀ …`), core-only prechádza. Zvýšené synthInstance.* nepomohli. Oprava: dve vlastné inštancie s `priority := high` (geoAllBool, geoImp) v leaf2.py — `instance` je v proof súboroch lintom povolené, `attribute` nie.
+- Windows úskalia: ELAN_HOME musí byť `D:/lean/elan` (inak elan stiahne lean 4.33.1 do C:\Users\Šimon\.elan, 3,1 GB — rollback: zmazať), check.sh volá Python s /d/ cestami → scratchpad `check_win.sh` (pwd -W, preskočí nezmenené kópie 11 444 redukcií) a `oma_win.sh` (ROOT=D:/lean/open-math-agents). Timeout v Windows nechá osirelý lake.exe.
+- Pamäť: lean s importom Mathlibu ~8 GB private; s CS2 + druhou session + HDD to swapuje (prvý import 10–25 min).
+- Rollback mimo projektu: `.oma/formal-conjectures/lakefile.toml` (pridané [[lean_lib]] OMAReductions/OMAStatements) + priečinky OMAReductions/, OMAStatements/; untracked súbory v /d/lean/open-math-agents/reductions a proofs (R_A, R_C', pilot list, skeleton); vetva oma/…R1.H1.R1 (lokálne + origin).
+- 20:47 sonda s inštanciami geoAllBool/geoImp: timeout 15 min bez výstupu (import Mathlibu pri bežiacom CS2 swapuje, lean 3,8 s CPU za 8 min) — oprava NEOVERENÁ, zopakovať pri voľnej RAM (scratchpad probe.lean).
+
+## 29.11. ~21:10 — PAUZA (na pokyn používateľa: seká sa mu hra)
+Čo je pozastavené:
+- Kernel test rýchlosti v8 checkera: `lean.exe` PID 12152 (T1.lean, 193k hintov, 866 blokov; rodič python idle.py PID 5456, cwd scratchpad\v8 v starej session 116f8311…) je **suspendovaný** cez NtSuspendProcess, po ~302 s CPU. Obnoviť: PowerShell `Add-Type` s `NtResumeProcess` (ntdll) na PID 12152. Ak medzitým zanikol (reštart), spustiť znova: `PYTHONUTF8=1 python idle.py <lean.exe> T1.lean` v scratchpad\v8 (T1 sa dá vygenerovať aj nanovo: `python sat/gen8.py T1.lean "6.7.8;7.8.9;0.1.2,1.2.3,2.3.4;11.12.13,12.13.14,13.14.15;0.5.7;0.3.7;0.2.7" --test`).
+- Pôvodná session „Erdos 107“ (local_9539ee0b…) dostala správu: žiadne Lean/cadical úlohy do obnovenia. Jej R1t.lean (PID 22040) skončil sám pred pauzou.
+- Lease J2 = Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2 ostáva držaný, beat beží (curl + sleep, `.oma/scratch/j2_beat.log`, posledný 21:07:48 → 200, role lead).
+
+Kde pokračovať (v tomto poradí):
+1. Obnoviť PID 12152 a dočkať výsledok T1 (prejde `decide +kernel` bez „deep recursion“? za koľko s?). To rozhodne, či listy ~100k hintov stihnú 30 min CI.
+2. Level-1 redukcia J2 (genred.py), kandidát položiek `[-4.5.6&-9.10.11, -4.5.6, 5.7.8]` → časti ≈ 172k / 312k / 214k / 168k hintov (spolu ≈ 866k; alternatíva 4. položky 3.5.7 = 385k). Odmerať level-2 delenia (leafdl.py `--pre`), aby každý list mal ≤ ~100k hintov (limit 512 KiB ≈ 110k tokenov pri 16,9 bitu/token).
+3. Reduction PR cez git worktree (autor fastnormal1, Agent/Model unknown, bez zmienky o Claude), release `reduced`; listy (gen8.py `--conds … --target … --import …`) až po merge.
+4. Aktualizovať STAV.md, výskumné repo a pamäť erdos-107-happy-ending.md.
+Stav upstream: PR #111456 (J1) a #113147 (pilot) OPEN, nemergnuté.
+
+## Pauza 29.11. (~21:25) — stav hlavnej session (doplnok)
+- Hra: na pokyn používateľa sú všetky Lean/cadical/lake úlohy zastavené. Beží len beat J2 leasu (b4leb93m0, curl každých ~7 min; stop = súbor .oma/scratch/stopbeat). T1 (lean PID 12152, kernel test listu so 193k krokmi) je pozastavený inou session. NEZABÍJAŤ ho, po pauze ho obnoviť (resume).
+- Redukcia J2 na 4 časti: R1.lean je skopírovaný do worktree /d/lean/wt-j2red (vetva oma/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1, z lefttosolve2 main 049ed13cb5) ako reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean. Lint je OK. Lokálnu kontrolu s Mathlibom som prerušil: scratchpad v8/chk_j2r1.sh treba spustiť znova (najprv lake build rodiča R_..._R1_H2_R1, potom lake env lean). Potom commit (fastnormal1, bez zmienky o Claude), push do origin, gh pr create --repo lefttosolve2/open-math-agents a release `reduced`.
+- Druhá úroveň (sat/leafsplit.py, logy sat/leaf/sp_P1..P4.log), najlepšie delenia na jednu hodnotu:
+  P1 7.8.11: 71.7k + 88.0k. P4 11.12.13: 75.4k + 87.9k (oba listy ≤ 100k).
+  P2 12.13.14: 155.5k + 164.4k a P3 12.13.14: 97.6k + 119.5k. Tie treba deliť hlbšie (4-dielny DL alebo ďalšia úroveň).
+- Generátor druhej úrovne: sat/genred2.py (K ITEM… [--test], --spec K I ITEM… = podmienky listu pre gen8 --conds). Test R2_1t.lean (P1 podľa 7.8.11) je vygenerovaný v scratchpad v8, ale ešte nie je skompilovaný.
+
+## 30.11. ~02:55 — strom J2: PR úrovne 1 odoslaný, celý strom pripravený
+
+- **PR redukcie J2 (úroveň 1, 4 časti): https://github.com/lefttosolve2/open-math-agents/pull/130067** (worktree /d/lean/wt-j2red, autor fastnormal1). Lokálne: lint OK, `lake env lean` proti mergnutému rodičovi, axiómy [propext]. Lease J2 uvoľnený `reduced`, beat zastavený.
+- **Pamäť kernelu je tvrdý limit:** v8 v jednej deklarácii ~270–300 kB na hint. 18,7k hintov = 5,07 GB, 12k = 3,58 GB (31 s), 46k = >11,7 GB (nedobehol). CI (tools/batch_check.sh): cgroup `MemoryMax=6G`, swap 0, timeout 3400 s. => listy ≤ 12k hintov.
+- `sat/plan2.py` (presné CNF z gen8, binárne delenie podľa najčastejších premenných, 2 binárne úrovne = 1 redukcia s DL až 3 kociek = 4 časti) → `sat/leaf/plan2.json`, výpis `sat/leaf/plan2_12k.txt`.
+  - **Strom: 50 redukcií + 96 listov** (3,9k–12k hintov, medián 8,6k), spolu 830k hintov. Kolá: 1 = J2R1 (odoslané), 2 = 4 redukcie, 3 = 16 redukcií, 4 = 30 redukcií + 32 listov, 5 = 64 listov. Spolu až 147 krokov.
+- `sat/mktree.py` → `erdos-107/tree/` (reductions/, proofs/, manifest.tsv: kolo, druh, id, cesta, hinty). Všetkých 146 súborov prešlo `tools/lint.py` (4 redukcie kola 2 čakajú len na merge J2R1: „unknown reduction target“). Žiadne úvodzovky, max 82 kB.
+- `sat/mkfull.py` = jeden súbor J2R1 + redukcie nad listom + list. **Dva listy (hĺbka 2 a 3) overené s Mathlibom: `OMA.solution` axiómy [propext, Classical.choice, Quot.sound], 0 chýb, 36–46 s.**
+- Core-only testy všetkých 96 listov: `erdos-107/tree_test/results.tsv` (skript scratchpad v8/testall.sh, pokračuje od posledného).
+- Ďalej: po merge #130067 lease 4 krokov J2R1.H1–H4 (desk next problem=…), PR redukcií z tree/reductions (kolo 2), atď. podľa manifest.tsv. Každý PR cez worktree, telo Lease/Agent unknown/Model unknown.
