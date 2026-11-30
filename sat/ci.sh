@@ -15,8 +15,7 @@ if [ "${DRYRUN:-0}" = 1 ]; then
   export OMA_FETCH="-q --depth 1 --filter=blob:none base +refs/heads/main:refs/remotes/base/main"
 else
   export GH_TOKEN=$OMA_TOKEN
-  echo "token: $(curl -sS -m 30 -I -H "Authorization: token $OMA_TOKEN" https://api.github.com/user | tr -d '' | grep -i -E '^(x-oauth-scopes|github-authentication-token-expiration|x-accepted-github-permissions):' | tr '
-' ' ')"
+  echo "token: $(curl -sS -m 30 -I -H "Authorization: token $OMA_TOKEN" https://api.github.com/user | tr -d '\r' | grep -i -E '^(x-oauth-scopes|github-authentication-token-expiration|x-accepted-github-permissions):' | tr '\n' ' ')"
   git -C "$W" remote add origin "https://x-access-token:$OMA_TOKEN@github.com/$FORK.git"
   # The fork's branch oma-base is set to upstream main (same object network), so a push sends only the new objects.
   S=$(gh api "repos/$UP/git/ref/heads/main" --jq .object.sha) || { echo "cannot read upstream main"; exit 1; }
