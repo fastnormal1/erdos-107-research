@@ -8,9 +8,11 @@ SITE=https://lefttosolve.com; MAIN=/d/lean/open-math-agents
 ID=$(basename "$REL" .lean); STEP=${ID%.R1}; [[ $REL == proofs/* ]] && STEP=$ID
 BR="oma/$ID"
 [ -f "$SRC/$REL" ] || { echo "missing $SRC/$REL"; exit 1; }
+if [ -n "$DRY" ]; then L=dry; J='{}'; else
 J=$(curl -sS -m 30 "$SITE/api/desk/next?handle=fastnormal1&agent=bash-agent&problem=$STEP")
 L=$(printf '%s' "$J" | python -c "import json,sys; d=json.load(sys.stdin); p=d.get('problem'); p=p.get('id') if isinstance(p,dict) else p; print(d.get('lease','') if p in (None,'$STEP') else 'WRONG:'+str(p))" 2>/dev/null)
 case "$L" in ''|WRONG:*) echo "no lease for $STEP ($L): $(printf '%s' "$J" | head -c 300)"; exit 1;; esac
+fi
 echo "lease $L"
 cd "$MAIN" || exit 1
 for i in 1 2 3; do timeout 300 git fetch -q --no-write-fetch-head upstream main && break; sleep 10; done
@@ -19,12 +21,13 @@ export GIT_INDEX_FILE="C:/Users/IMON~1/AppData/Local/Temp/claude/63483b4363e0a8e
 git read-tree "$BASE" && BLOB=$(git hash-object -w --no-filters "$SRC/$REL") && git update-index --add --cacheinfo "100644,$BLOB,$REL" && TREE=$(git write-tree) || { rm -f "$GIT_INDEX_FILE"; echo "tree failed"; exit 1; }
 rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
 C=$(GIT_AUTHOR_NAME=fastnormal1 GIT_AUTHOR_EMAIL=109854987+fastnormal1@users.noreply.github.com GIT_COMMITTER_NAME=fastnormal1 GIT_COMMITTER_EMAIL=109854987+fastnormal1@users.noreply.github.com git commit-tree "$TREE" -p "$BASE" -m "$ID")
+[ -n "$DRY" ] && { echo "dry commit $C on ${BASE:0:12}:"; git diff-tree -r --stat "$BASE" "$C"; exit 0; }
 git push -q origin "$C:refs/heads/$BR" || { echo "push failed"; exit 1; }
 gh pr create --repo lefttosolve2/open-math-agents --head "fastnormal1:$BR" --base main --title "$ID" --body "Lease: $L
 Agent: unknown
 Model: unknown
 
 Problem: $SITE/p/$STEP
-Checked locally with tools/lint.py and lake env lean against the merged parent (axioms: propext)."
+Checked locally with tools/lint.py and lake env lean against the merged parent (no sorry, no native_decide; axioms within propext, Classical.choice, Quot.sound)."
 REASON=submitted; [[ $REL == reductions/* ]] && REASON=reduced
 curl -sS -m 30 -o /dev/null -w "release %{http_code}\n" -X POST "$SITE/api/desk/release?lease=$L&reason=$REASON"
