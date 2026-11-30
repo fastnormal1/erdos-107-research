@@ -3,7 +3,7 @@ name: advance
 # reduction is merged there (sat/ci.sh -> sat/advance.py -> sat/submit.sh).  Needs the repository secret OMA_TOKEN.
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '11,31,51 * * * *'
   workflow_dispatch:
     inputs:
       dry:
