@@ -41,7 +41,9 @@ def node(path):
         rid = f'{step}.R1'; step = f'{rid}.H{i}'; stmt = f'OMA.R_{san(rid)}.H{i}'; conds = conds + conds2(items, i)
     return step, stmt, f'OMAReductions.R_{san(rid)}', conds
 
-def lean(kind, c): return conj('h', c) if kind == '+' else f'¬ ({conj("h", c)})'
+def lean(kind, c):
+    if kind in 'xe': (a, b, d, _), (e, f, g, _) = c; return f'h {a} {b} {d} {"≠" if kind == "x" else "="} h {e} {f} {g}'
+    return conj('h', c) if kind == '+' else f'¬ ({conj("h", c)})'
 def tok(l): a, b, c, s = l; return f'{"" if s else "-"}{a}.{b}.{c}'
 def spec(conds): return ';'.join(kind + '&'.join(tok(l) for l in c) for kind, c in conds)
 

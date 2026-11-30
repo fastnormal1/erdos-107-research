@@ -1,6 +1,6 @@
 # Case conditions of a J2 sub-case and the closing proof of `OMA.solution` for a v8 leaf.
 # A condition spec is ';'-separated items: +a.b.c&-d.e.f (all these values hold) or
-# !a.b.c&-d.e.f (not all of them hold).  Literal a.b.c means h a b c = true, -a.b.c means = false.
+# !a.b.c&-d.e.f (not all of them hold), xa.b.c&d.e.f (h a b c ≠ h d e f), ea.b.c&d.e.f (h a b c = h d e f).  Literal a.b.c means h a b c = true, -a.b.c means = false.
 turn = lambda a, b, c: 256 * a + 16 * b + c
 
 def lit(t):
@@ -23,6 +23,9 @@ def pins(conds):
     for k, (kind, ls) in enumerate(BASE + conds):
         if kind == '+':
             for a, b, c, s in ls: out.append(([(turn(a, b, c), s)], k))
+        elif kind in 'xe':                        # x: h p ≠ h q,  e: h p = h q  (two clauses each)
+            x, y = (turn(a, b, c) for a, b, c, _ in ls); e = kind == 'e'
+            out += [([(x, True), (y, not e)], k), ([(x, False), (y, e)], k)]
         else:
             out.append(([(turn(a, b, c), not s) for a, b, c, s in ls], k))
     return out

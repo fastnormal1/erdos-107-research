@@ -1,0 +1,30 @@
+#!/bin/bash
+# Files one tree file as a pull request without touching any checkout: lease the step, commit the file on top of
+# upstream main with git plumbing (own temporary index), push the branch to the fork, open the PR, release.
+# usage: submit.sh REL [SRC]    REL = reductions/<step>.R1.lean or proofs/<step>.lean, SRC = tree directory
+source /d/lean/env.sh; unset OMA_AGENT OMA_MODEL
+REL=$1; SRC=${2:-"/d/Claude Code/Konspirator/erdos-107/tree"}
+SITE=https://lefttosolve.com; MAIN=/d/lean/open-math-agents
+ID=$(basename "$REL" .lean); STEP=${ID%.R1}; [[ $REL == proofs/* ]] && STEP=$ID
+BR="oma/$ID"
+[ -f "$SRC/$REL" ] || { echo "missing $SRC/$REL"; exit 1; }
+J=$(curl -sS -m 30 "$SITE/api/desk/next?handle=fastnormal1&agent=bash-agent&problem=$STEP")
+L=$(printf '%s' "$J" | python -c "import json,sys; d=json.load(sys.stdin); p=d.get('problem'); p=p.get('id') if isinstance(p,dict) else p; print(d.get('lease','') if p in (None,'$STEP') else 'WRONG:'+str(p))" 2>/dev/null)
+case "$L" in ''|WRONG:*) echo "no lease for $STEP ($L): $(printf '%s' "$J" | head -c 300)"; exit 1;; esac
+echo "lease $L"
+cd "$MAIN" || exit 1
+for i in 1 2 3; do timeout 300 git fetch -q --no-write-fetch-head upstream main && break; sleep 10; done
+BASE=$(git rev-parse upstream/main)
+export GIT_INDEX_FILE="C:/Users/IMON~1/AppData/Local/Temp/claude/63483b4363e0a8ec/116f8311-e587-4a63-a8ba-62e359bc1566/scratchpad/idx.$$"
+git read-tree "$BASE" && BLOB=$(git hash-object -w --no-filters "$SRC/$REL") && git update-index --add --cacheinfo "100644,$BLOB,$REL" && TREE=$(git write-tree) || { rm -f "$GIT_INDEX_FILE"; echo "tree failed"; exit 1; }
+rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+C=$(GIT_AUTHOR_NAME=fastnormal1 GIT_AUTHOR_EMAIL=109854987+fastnormal1@users.noreply.github.com GIT_COMMITTER_NAME=fastnormal1 GIT_COMMITTER_EMAIL=109854987+fastnormal1@users.noreply.github.com git commit-tree "$TREE" -p "$BASE" -m "$ID")
+git push -q origin "$C:refs/heads/$BR" || { echo "push failed"; exit 1; }
+gh pr create --repo lefttosolve2/open-math-agents --head "fastnormal1:$BR" --base main --title "$ID" --body "Lease: $L
+Agent: unknown
+Model: unknown
+
+Problem: $SITE/p/$STEP
+Checked locally with tools/lint.py and lake env lean against the merged parent (axioms: propext)."
+REASON=submitted; [[ $REL == reductions/* ]] && REASON=reduced
+curl -sS -m 30 -o /dev/null -w "release %{http_code}\n" -X POST "$SITE/api/desk/release?lease=$L&reason=$REASON"

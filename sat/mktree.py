@@ -8,15 +8,17 @@ import sys, os, json, subprocess
 import genred2, plan2
 
 D = os.path.dirname(os.path.abspath(__file__))
+ROOTS = '1234'
+BASE_ARG = []          # ['--base', SPEC] when the subtree's fixed hypotheses differ from J2 (pilotcfg)
 
 def tree(T):
     res = json.load(open(plan2.OUT))
     reds, leaves = [], []
-    for k in '1234': plan2.group(res, T, f'{k}|', k, reds, leaves)
+    for k in ROOTS: plan2.group(res, T, f'{k}|', k, reds, leaves)
     return reds, leaves
 
-if __name__ == '__main__':
-    a = sys.argv[1:]; out = a[0]; T = 12000; R = None; test = '--test' in a
+def main(a):
+    out = a[0]; T = 12000; R = None; test = '--test' in a
     if '-T' in a: T = int(a[a.index('-T') + 1])
     if '--round' in a: R = int(a[a.index('--round') + 1])
     reds, leaves = tree(T)
@@ -33,7 +35,7 @@ if __name__ == '__main__':
         man.append((r, 'leaf', step, path, h))
         if R in (None, r):
             f = os.path.join(out, 'proofs', step + ('.test' if test else '') + '.lean')
-            cmd = [sys.executable, os.path.join(D, 'gen8.py'), f, '--conds', genred2.spec(conds)]
+            cmd = [sys.executable, os.path.join(D, 'gen8.py'), f, '--conds', genred2.spec(conds)] + BASE_ARG
             cmd += ['--test'] if test else ['--target', stmt, '--import', mod]
             p = subprocess.run(cmd, capture_output=True, text=True)
             print(step, p.stdout.strip().replace('\n', ' | '), p.stderr[-300:], flush=True)
@@ -43,3 +45,5 @@ if __name__ == '__main__':
     for r in sorted({m[0] for m in man}):
         print(f'round {r}: {sum(1 for m in man if m[0] == r and m[1] == "red")} reductions, '
               f'{sum(1 for m in man if m[0] == r and m[1] == "leaf")} leaves')
+
+if __name__ == '__main__': main(sys.argv[1:])

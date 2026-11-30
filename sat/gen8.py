@@ -167,6 +167,7 @@ if __name__ == '__main__':
     # python gen8.py OUT.lean PINS --test                                   (core-only test)
     import tail8
     out = sys.argv[1]
+    if '--base' in sys.argv: tail8.BASE = tail8.parse(sys.argv[sys.argv.index('--base') + 1])
     test = '--test' in sys.argv
     imp = sys.argv[sys.argv.index('--import') + 1] if '--import' in sys.argv else ''
     if '--conds' in sys.argv:
