@@ -10,7 +10,9 @@ def solve(cls, nv, seed=0):
     with open(TMP, 'w') as f:
         f.write(f'p cnf {nv} {len(cls)}\n'); f.write(''.join(' '.join(map(str, c)) + ' 0\n' for c in cls))
     r = subprocess.run([CAD, '-q', f'--seed={seed}', TMP], capture_output=True, text=True)
-    if r.returncode != 10: return None
+    # 20 = UNSAT; anything else (killed solver, timeout) must not be read as UNSAT
+    if r.returncode == 20: return None
+    if r.returncode != 10: raise RuntimeError(f'cadical exit {r.returncode}: no answer')
     val = set()
     for line in r.stdout.splitlines():
         if line.startswith('v '): val.update(int(x) for x in line[2:].split())

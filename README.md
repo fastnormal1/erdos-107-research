@@ -97,7 +97,12 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
   - For arbitrary colourings τ = 5 already at N = 19 (`sat/d7tau5_N19.txt`).
   - No signotope with τ = 5 was found up to N = 16 (no certificate).
   - The helper lemmas such a proof would use are refuted too (`sat/d7lemma*.py`, `sat/d7lemE6.py`).
-  - **Open:** does τ ≤ 4 hold for real points? `sat/realize_lp2.py` (alternating LPs) could not draw the witness, but it also fails on random D7 signotopes with 12 or more points, so this is inconclusive.
+  - **The 22-point witness is not realizable.** `sat/bfp.py` + `sat/bfpmin.py` give biquadratic-final-polynomial certificates on 10 points `[0,1,4,7,8,9,15,19,20,21]` and on 9 points `[1,4,5,6,8,12,14,15,16]` (exact check). `sat/d7real.py` blocks each such core and asks again: a second τ = 5 signotope (endpoints `[14,16,18,20,21]`) has its own non-realizable 9-point core (`sat/d7real_N22_blocks.txt`). The cores are spread over the whole configuration, so this says nothing yet about τ for points.
+  - **Structural lemma (holds for signotopes).** Let e1 < e2 < … be the endpoints of 6-cups. They start no 3-cap (Schroeder Lemma 4.1), so (e1,…,e_{6-k}) followed by any k-cup after e_{6-k} is a 6-cup: every k-cup after e_{6-k} ends in E. With |E| ≥ 4 there is at most one non-endpoint after e4, the non-endpoints after e3 form a cap (≤ 4 points), after e2 they have no 4-cup (≤ 10), after e1 no 5-cup (≤ 20). With |E| ≥ 5 the last point is an endpoint.
+  - **Reformulation.** D7 ≤ 29 ⇔ no 30-point D7 set has ≥ 5 endpoints of 6-cups (with ≤ 4 endpoints, delete them). `sat/d7e5.py` encodes this; 18–26 points are SAT in ≤ 1 s, 27 points take > 5 min, as hard as plain D7 at 27.
+  - **Dead end.** "Removing e2…e5 leaves a set whose 6-cups all start at one right root, so ≤ 25 points" is false even for signotopes: `sat/d7q.py` Q_1(26) is SAT (`sat/d7q1_N26.txt`). The two-root and three-root versions Q_2(27), Q_3(27) time out at 5 min.
+  - **Searching real points.** `sat/d7anneal.c` (simulated annealing on coordinates, checked exactly by `sat/pts2bits.py` + `sat/d7verify.py`) finds valid D7 point sets up to 22–24 points but only with τ ≤ 3. `sat/d7lp.py` (fixed abscissae, so realizability is an LP in the ordinates; Farkas certificates block ≤ N+1 triples) found no τ = 5 model within 3 × 280 s.
+  - **Open:** does τ ≤ 4 hold for real points? If yes, D7 ≤ 29 and ES(7) ≤ 80.
 - **Brute force:** re-proving even the known bounds did not finish in about 2 h (own2 D7@31 and C7@50), so D7@30 and C7@49 (new records) are out of reach this way.
 - **Refuted proof shapes for the Erdős–Tuza–Valtr maximal layer:**
   - local split rules (`sat/etvrule.py`);

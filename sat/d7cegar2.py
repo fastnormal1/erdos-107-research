@@ -41,6 +41,11 @@ for e in range(N):
 c2, nv = atmost([-m for m in M.values()], len(M) - t, nv); cl += c2
 import time
 t0 = time.time(); extra = []
+# EXTRA=file: one clause per line, items i,j,k:v = "triple (i,j,k) is not v" (blocks a non-realizable core)
+if os.environ.get('EXTRA') and os.path.exists(os.environ['EXTRA']):
+    for line in open(os.environ['EXTRA']):
+        it = [x.split(':') for x in line.split()]
+        if it: extra.append([(-1 if v == '1' else 1) * V[('c',) + tuple(map(int, ijk.split(',')))] for ijk, v in it])
 def min_hit(cs, kmax):
     for k in range(1, kmax + 1):
         c2_, nv_ = atmost([v + 1 for v in range(N)], k, N)
@@ -61,6 +66,11 @@ def avoid(T):
             if ors: W[k, j, l] = new(); out.append([-W[k, j, l]] + ors)
     out.append([W[6, j, l] for (k, j, l) in W if k == 6])
     return out
+# HITS=file: hitting sets found earlier (one per line) are blocked again, and new ones are appended, so runs resume
+HF = os.environ.get('HITS')
+if HF and os.path.exists(HF):
+    for line in open(HF):
+        if line.strip(): extra += avoid({int(x) for x in line.split()})
 for r in range(R):
     val = solve(cl + extra, nv, r)
     if val is None:
@@ -71,6 +81,7 @@ for r in range(R):
         assert tau(N, c6, 8) >= t
         E = sorted({c[-1] for c in c6})
         print(f'N={N}: FOUND tau >= {t} after {r} rounds', {e: sorted({c[0] for c in c6 if c[-1] == e}) for e in E}, flush=True)
-        open(f'd7tau{t}_N{N}_sig.txt', 'w').write(' '.join(str(cup[x]) for x in sorted(cup)) + chr(10)); break
+        open(os.environ.get('OUT', f'd7tau{t}_N{N}_sig.txt'), 'w').write(' '.join(str(cup[x]) for x in sorted(cup)) + chr(10)); break
     extra += avoid(T)
+    if HF: open(HF, 'a').write(' '.join(map(str, sorted(T))) + chr(10))
     if r % 20 == 0: print(f'  round {r}: hit by {sorted(T)} ({time.time() - t0:.0f} s)', flush=True)
