@@ -1,6 +1,6 @@
 #!/bin/bash
 # GitHub Actions entry point: one pass of advance.py over the trees of this repository.
-# A fresh blobless, depth-1 clone of the fork's main (synced to upstream first) is the base of every commit, so a push
+# A fresh blobless, depth-1 clone of the fork's branch oma-base (set to upstream main first) is the base of every commit, so a push
 # sends only the new commit, its trees and the one file.  DRYRUN=1 needs no token: base from upstream, no lease, no push.
 set -u
 R=$GITHUB_WORKSPACE; W=$RUNNER_TEMP/oma
@@ -16,8 +16,12 @@ if [ "${DRYRUN:-0}" = 1 ]; then
 else
   export GH_TOKEN=$OMA_TOKEN
   git -C "$W" remote add origin "https://x-access-token:$OMA_TOKEN@github.com/$FORK.git"
-  gh api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message || { echo "fork sync failed"; exit 1; }
-  export OMA_FETCH="-q --depth 1 --filter=blob:none origin +refs/heads/main:refs/remotes/base/main"
+  # The fork's branch oma-base is set to upstream main (same object network), so a push sends only the new objects.
+  S=$(gh api "repos/$UP/git/ref/heads/main" --jq .object.sha) || { echo "cannot read upstream main"; exit 1; }
+  gh api -X PATCH "repos/$FORK/git/refs/heads/oma-base" -f sha="$S" -F force=true > /dev/null 2>&1 ||
+    gh api -X POST "repos/$FORK/git/refs" -f ref=refs/heads/oma-base -f sha="$S" > /dev/null || { echo "base ref failed"; exit 1; }
+  echo "base $S"
+  export OMA_FETCH="-q --depth 1 --filter=blob:none origin +refs/heads/oma-base:refs/remotes/base/main"
 fi
 export OMA_CI=1 OMA_MAIN=$W OMA_BASE=base/main OMA_PUSH=origin OMA_TMP=$RUNNER_TEMP
 echo "site: $(curl -sS -m 30 -o /dev/null -w '%{http_code}' 'https://lefttosolve.com/api/pending?handle=fastnormal1')"
