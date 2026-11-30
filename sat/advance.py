@@ -4,7 +4,7 @@
 # already on main, when it is in TREE/sent.tsv, or when the fork already has its branch oma/<id> (checked again right
 # before filing, so the PC and the GitHub Actions run never file the same step twice).  Desk requests are spaced.
 # Environment (defaults = this PC): OMA_MAIN git directory, OMA_FETCH fetch arguments, OMA_BASE ref of main,
-# OMA_PUSH remote of the fork.  On the PC the loop stops by itself once the GitHub Actions run has taken over.
+# OMA_PUSH remote of the fork.  On the PC the loop stops by itself once the GitHub Actions run chain is alive.
 # usage: python advance.py [--once] [--dry] [--every MIN] TREE [TREE ...]
 import sys, os, re, subprocess, time, datetime, json
 
@@ -49,13 +49,19 @@ def sent(tree):
 def log(*a): print(datetime.datetime.now().strftime('%d.%m. %H:%M'), *a, flush=True)
 
 def actions_took_over():
-    """PC only: True once the repository secret exists and the last scheduled Actions run succeeded."""
+    """PC only: True once the repository secret exists and the Actions chain is alive (a real run is queued or
+    running, or one succeeded within the last hour)."""
     try:
         s = subprocess.run(['gh', 'secret', 'list', '-R', RESEARCH], capture_output=True, text=True, timeout=60).stdout
         if 'OMA_TOKEN' not in s: return False
-        r = subprocess.run(['gh', 'run', 'list', '-R', RESEARCH, '-w', 'advance.yml', '-e', 'schedule', '-L', '1',
-                            '--json', 'conclusion'], capture_output=True, text=True, timeout=60).stdout
-        return bool(r.strip()) and json.loads(r)[0]['conclusion'] == 'success'
+        r = subprocess.run(['gh', 'run', 'list', '-R', RESEARCH, '-w', 'advance.yml', '-L', '5',
+                            '--json', 'status,conclusion,updatedAt,displayTitle'], capture_output=True, text=True, timeout=60).stdout
+        now = datetime.datetime.now(datetime.timezone.utc)
+        for x in json.loads(r or '[]'):
+            if x['status'] in ('queued', 'in_progress', 'waiting', 'pending'): return True
+            t = datetime.datetime.fromisoformat(x['updatedAt'].replace('Z', '+00:00'))
+            if x['conclusion'] == 'success' and now - t < datetime.timedelta(hours=1): return True
+        return False
     except Exception: return False
 
 def cycle(trees, dry):
@@ -90,7 +96,7 @@ if __name__ == '__main__':
     trees = [os.path.abspath(t).replace(os.sep, '/') for t in a if not t.startswith('--')]
     while True:
         if not CI and not once and actions_took_over():
-            log('GitHub Actions run has taken over (secret set, last scheduled run succeeded): stopping'); break
+            log('GitHub Actions has taken over (secret set, the run chain is alive): stopping'); break
         n, bad = cycle(trees, dry)
         log(f'cycle done, {n} filed, {bad} failed')
         if once: sys.exit(1 if bad else 0)

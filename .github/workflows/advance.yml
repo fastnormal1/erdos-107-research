@@ -1,6 +1,9 @@
 name: advance
 # Files each step of the Erdős 107 trees (trees/*) as a pull request to lefttosolve2/open-math-agents once its parent
 # reduction is merged there (sat/ci.sh -> sat/advance.py -> sat/submit.sh).  Needs the repository secret OMA_TOKEN.
+# The schedule has never fired for this repository, so a run started with chain=1 waits 20 minutes after its pass and
+# starts the next run itself (a workflow_dispatch from GITHUB_TOKEN does start a new run).  To stop the chain, set the
+# repository variable OMA_CHAIN to off, or disable the workflow.
 on:
   schedule:
     - cron: '11,31,51 * * * *'
@@ -12,11 +15,15 @@ on:
       assume:
         description: 'Dry run only: reduction files taken as merged (space separated)'
         default: ''
+      chain:
+        description: 'Start the next run 20 minutes after this one (1 = yes, real runs only)'
+        default: '0'
 concurrency:
   group: advance
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: write
 jobs:
   advance:
     runs-on: ubuntu-latest
@@ -29,3 +36,10 @@ jobs:
           DRYRUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
           ASSUME: ${{ inputs.assume }}
         run: bash sat/ci.sh
+      - name: Start the next run
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.chain == '1' && inputs.dry != '1' && vars.OMA_CHAIN != 'off' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 1200
+          gh workflow run advance.yml -R "$GITHUB_REPOSITORY" --ref main -f dry=0 -f chain=1
