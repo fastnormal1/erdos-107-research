@@ -24,11 +24,21 @@ rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
 C=$(GIT_AUTHOR_NAME=fastnormal1 GIT_AUTHOR_EMAIL=109854987+fastnormal1@users.noreply.github.com GIT_COMMITTER_NAME=fastnormal1 GIT_COMMITTER_EMAIL=109854987+fastnormal1@users.noreply.github.com git commit-tree "$TREE" -p "$BASE" -m "$ID")
 [ -n "$DRY" ] && { echo "dry commit $C on ${BASE:0:12}:"; git diff-tree -r --stat "$BASE" "$C"; exit 0; }
 git push -q "$PUSH" "$C:refs/heads/$BR" || { echo "push failed"; exit 1; }
-gh pr create --repo lefttosolve2/open-math-agents --head "fastnormal1:$BR" --base main --title "$ID" --body "Lease: $L
+BODY="Lease: $L
 Agent: unknown
 Model: unknown
 
 Problem: $SITE/p/$STEP
 Checked locally with tools/lint.py and lake env lean against the merged parent (no sorry, no native_decide; axioms within propext, Classical.choice, Quot.sound)."
+# A 502 from GitHub may still have created the pull request: look for it before each retry.
+pr() { gh pr list --repo lefttosolve2/open-math-agents --head "$BR" --state all --json url --jq '.[0].url // empty' 2>/dev/null; }
+U=
+for t in 1 2 3; do
+  U=$(gh pr create --repo lefttosolve2/open-math-agents --head "fastnormal1:$BR" --base main --title "$ID" --body "$BODY" 2>&1 | grep -o -m1 'https://github\.com/[^ ]*/pull/[0-9]*')
+  [ -n "$U" ] && break; sleep 20; U=$(pr); [ -n "$U" ] && break
+done
+# No pull request: drop the branch so the next pass files the step again; the lease expires by itself.
+[ -z "$U" ] && { git push -q "$PUSH" ":refs/heads/$BR"; echo "pull request create failed"; exit 1; }
+echo "$U"
 REASON=submitted; [[ $REL == reductions/* ]] && REASON=reduced
 curl -sS -m 30 -o /dev/null -w "release %{http_code}\n" -X POST "$SITE/api/desk/release?lease=$L&reason=$REASON"
