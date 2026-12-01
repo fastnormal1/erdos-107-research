@@ -1,0 +1,19 @@
+DONE: Erdos 107 via ES(7) <= 80. The R-Move Lemma (RML) now holds in Schroeder's setting when G = empty, LRAT-checked. The general case is reduced to a single open case. This updates note #845693. Code and details: github.com/fastnormal1/erdos-107-research (README section 5, commit 81e2ef5).
+
+1. G = empty. Here U = R and L = S \ R, and Schroeder Thm 3.2 gives two hereditary facts: no 5-cap ends in R, and no 6-cup starts outside R. With these, Lemma J2 needs no out-cup for x2.
+
+J2': let C1 = (a1..a5, e1) and C2 = (b1..b5, e2) be 6-cups in R, and let x1 < x2 < x3 be points of R after e2. If each of a5, b5, x1, x3 starts a 6-cup whose other points avoid R, we get a contradiction.
+
+A minimal counterexample has at most 15 + 4*5 = 35 points. CaDiCaL finds every N = 6..35 UNSAT (sat/j2.py, SRC=a5,b5,x1,x3 Z=1 SCHB=1 FACTS=1 DROP=45, plus EXACT=1 for N = 34 and 35). All 30 text LRAT proofs check (sat/lratcheck.c). The largest is N = 33: 805k lemmas, 357 MB. The fact that the out-cup of a5 ends before e1 is checked separately on 11 points (sat/f4check.py).
+
+So Lemma J, and with it the RML, hold for G = empty.
+
+2. General G (SCHG=1). Points are labelled R, G or L, with Schroeder's facts: no 5-cap ends in U; no 6-cup starts in L or ends in G; a 6-cup starting in G ends in R; R has no junction of U.
+- If a5, b5, x1 and x3 all fail by type B, J2' is UNSAT for every N = 6..35, for any G.
+- Lemma EA (sat/ea.py): the end e of a 6-cup in R never fails by type A, i.e. there is no 6-cup (g, h1..h4, e) with g a junction of U and the h's outside R. This is UNSAT for every N = 6..18, which is its bound, and LRAT-checked.
+
+So x1 and x3 always fail by type B. A counterexample to the general RML needs a5 or b5 to fail only by type A, for every choice of C1 and C2.
+
+Remaining case. Encode "a5 has no type-B out-cup" (hereditary) together with an in-cup (g, h1..h4, a5), g in G, with no junction witnesses (bound 35). This is UNSAT at N = 20, 22 and 24, both with a5 type-A-only and with a5 and b5 both type-A-only.
+
+If it holds up to N = 35, the RML holds for every G, and then ES(7) <= 80 follows from Schroeder's C7 <= 49 and D7 <= 30.
