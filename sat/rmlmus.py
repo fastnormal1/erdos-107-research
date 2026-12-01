@@ -95,15 +95,17 @@ def gchain(name, M, k_len):
             add([-y, M(a)]); add([-y] + ors) if ors else add([-y]); Y[k, a, b] = y
     return Y
 TYPEB = os.environ.get('TYPEB') == '1'          # failure = x is the first point of a 6-cup into H
+ANY = os.environ.get('ANYOUT') == '1'           # with TYPEB: the 6-cup may use any points of S
+hh = (lambda y: true_) if ANY else (lambda y: h[y])
 for x in (R3 if TYPEB else []):
     if not inR[x]: continue
     F = {}
-    for b in range(x + 1, N): F[2, x, b] = h[b]
+    for b in range(x + 1, N): F[2, x, b] = hh(b)
     for k in range(3, 7):
         for a in range(x + 1, N):
             for b in range(a + 1, N):
                 ts = [AND(F[k - 1, z, a], c(z, a, b)) for z in range(x, a) if (k - 1, z, a) in F]
-                if ts: F[k, a, b] = AND(h[b], OR(ts))
+                if ts: F[k, a, b] = AND(hh(b), OR(ts))
     GR = f'F:{x}'; add([v for (k, a, b), v in F.items() if k == 6]); GR = None
 for x in ([] if TYPEB else R3):
     if not inR[x]: continue

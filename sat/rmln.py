@@ -21,6 +21,7 @@ for a, b, cc, d in itertools.combinations(R3, 4):
     s = [c(b, cc, d), c(a, cc, d), c(a, b, d), c(a, b, cc)]
     for p, q, r in itertools.combinations(range(4), 3): cl.append([-s[p], s[q], -s[r]]); cl.append([s[p], -s[q], s[r]])
 LIMS = {1: n - 1, 0: n - 1 if os.environ.get('NOCAP6') == '1' else n - 2}   # longest allowed cup / cap in S (NOCAP6: allow (n-1)-caps)
+DROP = os.environ.get('DROP', '').split(',')     # DROP=cup7,cap7,63,54,45: omit these kinds of convex 7-gon
 for col in (1, 0):
     Lm = LIMS[col]
     for p in R3:
@@ -31,7 +32,8 @@ for col in (1, 0):
                     for h in range(p, i):
                         if ('S', col, k - 1, p, h, i) not in V: continue
                         lit = c(h, i, j) if col else -c(h, i, j)
-                        if k == Lm + 1: cl.append([-V['S', col, k - 1, p, h, i], -lit])
+                        if k == Lm + 1:
+                            if ('cup7' if col else 'cap7') not in DROP: cl.append([-V['S', col, k - 1, p, h, i], -lit])
                         else: cl.append([-V['S', col, k - 1, p, h, i], -lit, var('S', col, k, p, i, j)])
 for p in R3:
     for j in range(p + 1, N): cl.append([V['S', 1, 2, p, p, j]]); cl.append([V['S', 0, 2, p, p, j]])
@@ -42,7 +44,7 @@ for p in R3:                                     # convex n-gon = lc-cup + ld-ca
     for q in range(p + 1, N):
         for lc in range(3, n):
             ld = n + 2 - lc
-            if not (3 <= ld <= n - 2): continue
+            if not (3 <= ld <= LIMS[0]) or f'{lc}{ld}' in DROP: continue   # NOCAP6: (n-1)-caps allowed, so the (3, n-1) polygon must be forbidden too
             for x in ends.get((1, lc, p, q), []):
                 for y in ends.get((0, ld, p, q), []): cl.append([-x, -y])
 true_ = new(); cl.append([true_])
@@ -129,7 +131,7 @@ for x in (R3 if TYPEB else []):
                     if ts: T[k, a, b] = AND(h[a], OR(ts))
         wA = [v for (k, a, b), v in T.items() if k == n - 1 and b == x]
     lead = var('ex', x) if os.environ.get('BE') == '1' else r[x]   # BE=1: only endpoints of (n-1)-cups in R must fail
-    if os.environ.get('BAFTER') == '1': FW[x] = [v for (k, a, b), v in F.items() if k == n - 1] + wA   # B only for x >= a counted endpoint
+    if os.environ.get('BAFTER') == '1' or os.environ.get('BROLE') == '1' or os.environ.get('BSET'): FW[x] = [v for (k, a, b), v in F.items() if k == n - 1] + wA   # B only for x >= a counted endpoint
     else: cl.append([-lead] + [v for (k, a, b), v in F.items() if k == n - 1] + wA)
 for x in ([] if TYPEB else R3):                  # every x in R fails: H + x has an (n-1)-cup
     Mx = lambda y, x=x: true_ if y == x else h[y]
@@ -145,9 +147,49 @@ for x in R3:
         if os.environ.get('BE') == '1': cl.append([var('ex', x), -t])
         if os.environ.get('D1') == '1':          # Fact 1: counted endpoint x sees every later R-pair as a cup
             for z, w in itertools.combinations(range(x + 1, N), 2): cl.append([-t, -r[z], -r[w], c(x, z, w)])
-for x, w_ in FW.items():
+if os.environ.get('BMIN1') == '1':               # B for every counted endpoint, and for the penultimate point of SOME 6-cup into min E
+    BX = {x: OR(w_) for x, w_ in FW.items()}
+    for x in FW:
+        if x in TQ: cl.append([-TQ[x], BX[x]])
+    for e, t in TQ.items():
+        alts = [AND(YR[n - 1, x, e], BX[x]) for x in range(e) if x in BX]
+        cl.append([-t] + [TQ[e2] for e2 in TQ if e2 < e] + alts)
+    FW = {}
+for x, w_ in ([] if os.environ.get('BSET') else FW.items()):
+    if os.environ.get('BROLE') == '1':           # B only for counted endpoints and penultimate points of 6-cups ending there
+        if x in TQ and os.environ.get('NOEB') != '1': cl.append([-TQ[x]] + w_)   # NOEB=1: drop B for endpoints
+        for e, t in TQ.items():
+            if e <= x: continue
+            if os.environ.get('BMIN') == '1':     # only penultimates of 6-cups ending at the least counted endpoint
+                cl.append([-YR[n - 1, x, e], -t] + [TQ[e2] for e2 in TQ if e2 < e] + w_)
+            else: cl.append([-YR[n - 1, x, e], -t] + w_)
+        if os.environ.get('BAFTER') == '1':      # BROLE + BAFTER: also every R point after a counted endpoint
+            for e, t in TQ.items():
+                if e <= x: cl.append([-r[x], -t] + w_)
+        continue
     for e, t in TQ.items():
         if e <= x: cl.append([-r[x], -t] + w_)
+if os.environ.get('AFTER'):                      # pivot: >= K counted endpoints at or before the pivot, >= AFTER points of R after it
+    m_ = int(os.environ['AFTER']); piv = {p_: new() for p_ in R3}; cl.append(list(piv.values()))
+    for p1_, p2_ in itertools.combinations(R3, 2): cl.append([-piv[p1_], -piv[p2_]])
+    for e, t in TQ.items(): cl.append([-t] + [piv[p_] for p_ in R3 if p_ >= e])
+    sx = [AND(r[x], OR([piv[p_] for p_ in range(x)])) for x in range(1, N)]
+    c3, nv3 = atmost([-v for v in sx], len(sx) - m_, len(V)); cl.extend(c3)
+    for i in range(len(V) + 1, nv3 + 1): V[('cnt3', i)] = i
+if os.environ.get('BSET'):                       # BSET=pen,end,aft,mid,pre (needs AFTER): which roles must satisfy B
+    BS = os.environ['BSET'].split(','); sxd = dict(zip(range(1, N), sx))
+    for x, w_ in FW.items():
+        if 'end' in BS and x in TQ: cl.append([-TQ[x]] + w_)
+        if 'aft' in BS and x in sxd: cl.append([-sxd[x]] + w_)
+        if 'pen' in BS:
+            for e, t in TQ.items():
+                if e > x: cl.append([-YR[n - 1, x, e], -t] + w_)
+        if 'mid' in BS:
+            for e, t in TQ.items():
+                if e < x: cl.append([-r[x], -t] + [piv[p_] for p_ in range(x)] + w_)
+        if 'pre' in BS:                          # every R point before the last counted endpoint
+            for e, t in TQ.items():
+                if e > x: cl.append([-r[x], -t] + w_)
 if K > 0:
     c2, nv2 = atmost([-t for t in q], len(q) - K, len(V)); cl.extend(c2)
     for i in range(len(V) + 1, nv2 + 1): V[('cnt', i)] = i
@@ -162,13 +204,14 @@ except subprocess.TimeoutExpired:
     p = None; rc = -1
 os.remove(TMP)
 res = {10: 'SAT', 20: 'UNSAT'}.get(rc, f'UNKNOWN ({LIM}s)')
-line = f'n={n} N={N} K={K} GZERO={os.environ.get("GZERO", "0")} PURE={os.environ.get("PURE", "0")} CAP={os.environ.get("CAP", "0")} TYPEB={os.environ.get("TYPEB", "0")} NOZ={os.environ.get("NOZ", "0")} NOH={os.environ.get("NOH", "0")} NOCAP6={os.environ.get("NOCAP6", "0")} GEN={os.environ.get("GEN", "0")} ANYOUT={os.environ.get("ANYOUT", "0")} BE={os.environ.get("BE", "0")} D1={os.environ.get("D1", "0")} BAFTER={os.environ.get("BAFTER", "0")}: {res} ({time.time() - t0:.0f} s, {nv} vars)'
+line = f'n={n} N={N} K={K} GZERO={os.environ.get("GZERO", "0")} PURE={os.environ.get("PURE", "0")} CAP={os.environ.get("CAP", "0")} TYPEB={os.environ.get("TYPEB", "0")} NOZ={os.environ.get("NOZ", "0")} NOH={os.environ.get("NOH", "0")} NOCAP6={os.environ.get("NOCAP6", "0")} GEN={os.environ.get("GEN", "0")} ANYOUT={os.environ.get("ANYOUT", "0")} BE={os.environ.get("BE", "0")} D1={os.environ.get("D1", "0")} BAFTER={os.environ.get("BAFTER", "0")} BROLE={os.environ.get("BROLE", "0")} BMIN={os.environ.get("BMIN", "0")} BMIN1={os.environ.get("BMIN1", "0")} AFTER={os.environ.get("AFTER", "-")} DROP={os.environ.get("DROP", "-")} BSET={os.environ.get("BSET", "-")}: {res} ({time.time() - t0:.0f} s, {nv} vars)'
 if rc == 10:
     val = set()
     for ln in p.stdout.splitlines():
         if ln.startswith('v '): val.update(int(x) for x in ln[2:].split())
     pos = lambda l: (l in val) if l > 0 else (-l not in val)
     line += f'  R={[x for x in R3 if pos(r[x])]} G={[x for x in R3 if pos(g[x])]} E={[x for x, t in zip([x for x in R3 if any(True for j in range(x))], q) if pos(t)]}'
+    if os.environ.get('AFTER'): line += f' piv={[p_ for p_ in R3 if pos(piv[p_])]} sx={[x for x, v in zip(range(1, N), sx) if pos(v)]}'
     if os.environ.get('OUT'):
         open(os.environ['OUT'], 'w').write(' '.join('1' if V[('c',) + t] in val else '0' for t in itertools.combinations(R3, 3)) + '\n')
 print(line, flush=True)
