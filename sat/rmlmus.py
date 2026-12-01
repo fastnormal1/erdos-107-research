@@ -81,7 +81,7 @@ for k in range(3, 5):
 for x in R3:
     if not inR[x]: continue
     e5 = [A[5, j, x] for j in range(x)]; s4 = [Cs[4, x, j] for j in range(x + 1, N)]
-    if e5 and s4: GR = f'Z:{x}'; add([-OR(e5), -OR(s4)]); GR = None
+    if e5 and s4 and os.environ.get('NOZ') != '1': GR = f'Z:{x}'; add([-OR(e5), -OR(s4)]); GR = None   # NOZ=1: no (Z) groups
 r = {x: true_ if inR[x] else -true_ for x in R3}; h = {x: -r[x] for x in R3}
 def gchain(name, M, k_len):
     Y = {}
