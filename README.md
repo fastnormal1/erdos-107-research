@@ -120,6 +120,22 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
     - Margin with ≥ 5 endpoints: 4 at N = 16, 3 at N = 18, 2 at N = 20. The moving point need not be an endpoint: "only E fails" is SAT at N = 20.
     - In the block pattern R = {0..4, 10..14}, L = rest at N = 20, the failure of 14 = max R together with any one of 3, 4, 10 or 13 is already contradictory.
     - The two-sided version with the mirrored partition (P on S and P' on the mirror image, |R| = |R'|) is in `sat/mirror.py`.
+    - **RML is a pure cup/cap statement; the least-slope geometry enters only through the failure types** (`sat/rmln.py`, `sat/rmlmus.py`).
+      - Group-MUS on the block pattern R = {0..4, 10..14} at N = 20: none of the 20 least-slope conditions is needed. What remains is no 7-gon, point 4 not being a junction, the failure of 13, and 10–12 being endpoints.
+      - **Lemma J (conjecture).** Let S be a signotope with no convex 7-gon and R ⊆ S such that (Z) no point of R ends a 5-cup in R and starts a 4-cap in R, and (B) every point of R is the first point of a 6-cup of S. Then at most 4 points of R end a 6-cup contained in R.
+      - When G = ∅, R = U has no junction and Schroeder's failure types leave only (x,h,h,h,h,l), so **Lemma J ⇒ RML for G = ∅**.
+      - SAT (`PURE=1 TYPEB=1`): UNSAT for all N ≤ 24 with out-cups into S \ R (N = 24: 150 s), and for N ≤ 20 with out-cups anywhere (`ANYOUT=1`). The threshold is unchanged: 4 endpoints are possible from N = 19.
+      - Which hypotheses matter:
+        - neither "H has no 6-cup" nor "S has no 6-cap" is needed (`NOH=1 NOCAP6=1`: UNSAT for N = 20, 22, 24);
+        - (Z) is needed (`NOZ=1`: SAT at N = 20);
+        - (B) is needed for every point of R, not only for the endpoints (`BE=1`: SAT at N = 20) and not only from min E on (`BAFTER=1`: SAT at N = 20);
+        - (B) for E plus the penultimate points of 6-cups ending in E (`BROLE=1`) is enough up to N = 22, but SAT at N = 24.
+      - With "any 6-cup of H + x" instead of (B) the pure version is SAT already at N = 16, so the geometry is really needed for the failure classification and nowhere else.
+      - (Z) can be replaced by Schroeder's Lemma 4.1 in the form "an endpoint e sees every later pair z < w of R as a cup" (`D1=1`: UNSAT for N ≤ 20). Proof: if (b1..b5, e) is a 6-cup of R, then (b5, e, z) is a cap for every z > e (no 7-cup), so a cap (e, z, w) would make (b5, e, z, w) a 4-cap starting at the end b5 of the 5-cup b1..b5.
+      - A second proved step: if (b1..b5, e) is a 6-cup of R, every 6-cup (b5, p1..p5) ends at p5 ≤ e. Otherwise it closes a 7-gon with the cap (b5, e, p5), or e = p_i with i < 5 and (b5, e, p_{i+1}) would be a cup.
+      - General G (`GEN=1`: G = junction points of U, R = U \ G, failures of type A or B, no least-slope geometry): UNSAT for N = 16, 18, 20, also without "H has no 6-cup" and "S has no 6-cap" (N = 20: 161 s).
+    - **n = 6 analogue** (`sat/small.py`, `sat/rmln.py 6 …`): Q6 = 15, so ES(6) = 17 = Q6 + 2 is tight, while C6 = 14 and D6 = 11. RML_6 holds for every N once R has ≥ 2 endpoints; the block pattern gives a counterexample with 1 endpoint at N = 13. For n = 7 the threshold is 5.
+    - **Extremal M7(5;6) sets** (`sat/m756.py`: no 5-cap, no 6-cup, no 7-gon): the 25-point sets are not rigid. 300 signotopes share one label sequence (longest cup/cap ending and starting at each point), but blocking label sequences gives ≥ 60 different ones; N = 26 times out at 190 s. Block-pattern ansätze for an RML counterexample (U/L blocks taken from tight models, N = 24–32) are all UNSAT within 22 s.
   - **Margin** (`EXC=k`), the least number of valid moves:
     - 3 for N ≤ 14;
     - 2 for N = 15–17, namely point 0 into H and point N−1 into R;

@@ -160,13 +160,38 @@ def gchain(name, M, col, k_len, anchor):   # existential k-chains, points satisf
     return Y
 ALLR = os.environ.get('ALLR') == '1'
 if ALLR:   # strengthened transfer: EVERY point of R fails (H + x has a 6-cup), and |R| >= RMIN
-    if os.environ.get('RSIDE') == 'E':   # only the six-cup endpoints of R must fail (exact endpoint literals)
+    if os.environ.get('RSIDE') in ('E', 'Epred', 'roles'):   # only the six-cup endpoints of R (and the R point before min E) must fail
         ER = {(2, j, l): AND(r[j], r[l]) for j, l in itertools.combinations(R3, 2)}
         for k in range(3, 7):
             for j, l in itertools.combinations(R3, 2):
                 ts = [AND(ER[k - 1, i, j], c(i, j, l)) for i in range(j)]
                 ER[k, j, l] = AND(r[l], OR(ts)) if ts else AND(r[l], -r[l])
         endE = {x: OR([ER[6, j, x] for j in range(x)]) if x >= 5 else -true_ for x in R3}
+        if os.environ.get('RSIDE') == 'roles':   # RROLES = comma list of pred, e1..e6, emax: only these must fail
+            minE = {x: AND(endE[x], *[-endE[y] for y in range(x)]) for x in R3}
+            roles = os.environ['RROLES'].split(',')
+            sel = {x: [] for x in R3}
+            if 'pred' in roles:
+                for x in R3: sel[x].append(AND(r[x], OR([AND(minE[y], *[-r[z] for z in range(x + 1, y)]) for y in range(x + 1, N)] or [-true_])))
+            if 'emax' in roles:
+                for x in R3: sel[x].append(AND(endE[x], *[-endE[y] for y in range(x + 1, N)]))
+            prev = {0: true_}; cnt = {}
+            for x in R3:   # cnt[x][j] = at least j endpoints among points < x
+                cnt[x] = dict(prev); cur = {0: true_}
+                for j in range(1, x + 2):
+                    a = prev.get(j); b = prev.get(j - 1)
+                    cur[j] = OR([a] if a is not None else [] + []) if False else OR(([a] if a is not None else []) + [AND(b, endE[x])])
+                prev = cur
+            for i in range(1, 7):
+                if f'e{i}' in roles:
+                    for x in R3:
+                        lo = cnt[x].get(i - 1, -true_); hi = cnt[x].get(i, -true_)
+                        sel[x].append(AND(endE[x], lo, -hi))
+            endE = {x: OR(sel[x] or [-true_]) for x in R3}
+        if os.environ.get('RSIDE') == 'Epred':
+            minE = {x: AND(endE[x], *[-endE[y] for y in range(x)]) for x in R3}
+            pred = {x: AND(r[x], OR([AND(minE[y], *[-r[z] for z in range(x + 1, y)]) for y in range(x + 1, N)] or [-true_])) for x in R3}
+            endE = {x: OR([endE[x], pred[x]]) for x in R3}
     for x in R3:
         fa = [YA[6, j, x] for j in range(x)]; fb = [Bv[6, x, j] for j in range(x + 1, N)]
         RS = os.environ.get('RSIDE', 'all')
@@ -177,7 +202,7 @@ if ALLR:   # strengthened transfer: EVERY point of R fails (H + x has a 6-cup), 
             CX = gchain(('rx', x), Mx, 1, 6, 'end'); fa = []; fb = []
             for j, l in itertools.combinations(R3, 2):
                 t = new(); fa.append(t); cl.append([-t, CX[6, j, l]]); cl.append([-t, Mx(l)])
-        cl.append(([-m[x]] if RS == 'max' else [-endE[x]] if RS == 'E' else [-r[x]]) + fa + fb + ([var('ex', x)] if os.environ.get('EXC') else []))
+        cl.append(([-m[x]] if RS == 'max' else [-endE[x]] if RS in ('E', 'Epred', 'roles') else [-r[x]]) + fa + fb + ([var('ex', x)] if os.environ.get('EXC') else []))
     from etvhit import atmost
     rv = [r[x] for x in R3]
     c2, nv2 = atmost([-t for t in rv], len(rv) - int(os.environ.get('RMIN', '1')), len(V)); cl += c2
