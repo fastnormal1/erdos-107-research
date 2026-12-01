@@ -160,16 +160,24 @@ def gchain(name, M, col, k_len, anchor):   # existential k-chains, points satisf
     return Y
 ALLR = os.environ.get('ALLR') == '1'
 if ALLR:   # strengthened transfer: EVERY point of R fails (H + x has a 6-cup), and |R| >= RMIN
+    if os.environ.get('RSIDE') == 'E':   # only the six-cup endpoints of R must fail (exact endpoint literals)
+        ER = {(2, j, l): AND(r[j], r[l]) for j, l in itertools.combinations(R3, 2)}
+        for k in range(3, 7):
+            for j, l in itertools.combinations(R3, 2):
+                ts = [AND(ER[k - 1, i, j], c(i, j, l)) for i in range(j)]
+                ER[k, j, l] = AND(r[l], OR(ts)) if ts else AND(r[l], -r[l])
+        endE = {x: OR([ER[6, j, x] for j in range(x)]) if x >= 5 else -true_ for x in R3}
     for x in R3:
         fa = [YA[6, j, x] for j in range(x)]; fb = [Bv[6, x, j] for j in range(x + 1, N)]
         RS = os.environ.get('RSIDE', 'all')
         if RS == 'first' and x != 0: continue
+        if os.environ.get('RSET') and x not in [int(z) for z in os.environ['RSET'].split(',')]: continue
         if os.environ.get('RGEN') == '1':   # general failure: some 6-cup inside H + x (H itself has none)
             Mx = lambda y, x=x: true_ if y == x else h[y]
             CX = gchain(('rx', x), Mx, 1, 6, 'end'); fa = []; fb = []
             for j, l in itertools.combinations(R3, 2):
                 t = new(); fa.append(t); cl.append([-t, CX[6, j, l]]); cl.append([-t, Mx(l)])
-        cl.append(([-m[x]] if RS == 'max' else [-r[x]]) + fa + fb + ([var('ex', x)] if os.environ.get('EXC') else []))
+        cl.append(([-m[x]] if RS == 'max' else [-endE[x]] if RS == 'E' else [-r[x]]) + fa + fb + ([var('ex', x)] if os.environ.get('EXC') else []))
     from etvhit import atmost
     rv = [r[x] for x in R3]
     c2, nv2 = atmost([-t for t in rv], len(rv) - int(os.environ.get('RMIN', '1')), len(V)); cl += c2
@@ -215,16 +223,21 @@ if os.environ.get('EXC'):   # at most EXC exceptions (points allowed to move)
     exv = [var('ex', x) for x in R3]
     c2, nv2 = atmost(exv, int(os.environ['EXC']), len(V)); cl += c2
     for i in range(len(V) + 1, nv2 + 1): V[('cnt', i)] = i
+if os.environ.get('GZERO') == '1':
+    for x in R3: cl.append([-g[x]])
+if os.environ.get('MAXR'): cl.append([m[int(os.environ['MAXR'])]])   # cube: position of max R
+for it in filter(None, os.environ.get('GFIX', '').split(',')):   # cube: point:1 = in G, point:0 = not in G
+    a, b = it.split(':'); cl.append([g[int(a)] if b == '1' else -g[int(a)]])
 for it in filter(None, os.environ.get('UFIX', '').split(',')):   # cube: point:1 = in U, point:0 = in L
     a, b = it.split(':'); cl.append([u[int(a)] if b == '1' else -u[int(a)]])
-cl.append(pick)
+if os.environ.get('NOPICK') != '1': cl.append(pick)   # NOPICK=1: any valid S (no failure asked)
 if E5:   # R has >= 5 six-cup endpoints: endpoint vars q_x => x in R and some 6-cup inside R ends at x
     q = []
     for x in R3:
         endR = [YR[6, j, x] for j in range(x)]
         if endR: t = new(); q.append(t); cl.append([-t, r[x]]); cl.append([-t] + endR)
     from etvhit import atmost
-    c2, nv2 = atmost([-t for t in q], len(q) - 5, len(V)); cl += c2
+    c2, nv2 = atmost([-t for t in q], len(q) - int(os.environ.get('E5K', '5')), len(V)); cl += c2
     for i in range(len(V) + 1, nv2 + 1): V[('cnt', i)] = i
 XF = os.environ.get('EXTRA')
 if XF and os.path.exists(XF):
@@ -237,7 +250,7 @@ with open(TMP, 'w') as f:
     f.write(f'p cnf {nv} {len(cl)}\n'); f.write(''.join(' '.join(map(str, cc)) + ' 0\n' for cc in cl))
 t0 = time.time()
 try:
-    p = subprocess.run([CAD, '-q', TMP], capture_output=True, text=True, timeout=LIM); rc = p.returncode
+    p = subprocess.run([CAD, '-q'] + os.environ.get('CADOPT', '').split() + [TMP], capture_output=True, text=True, timeout=LIM); rc = p.returncode
 except subprocess.TimeoutExpired:
     p = None; rc = -1
 os.remove(TMP)

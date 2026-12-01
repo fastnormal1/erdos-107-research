@@ -114,13 +114,19 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
     - UNSAT for N = 20 when R has ≥ 5 endpoints (`E5=1`, four cubes `UFIX`).
     - The general failure test (`RGEN=1`, any 6-cup in H + x) agrees.
     - Already "some x ∈ R or some h ∈ L moves" holds for N ≤ 18 (`HKIND=L`).
+  - **One side is enough: the R-Move Lemma (RML, conjecture).** If R has ≥ 5 six-cup endpoints, some x ∈ R can join H (H + x has no 6-cup). This alone gives ES(7) ≤ 80: |S| = 79 forces |R| = 30, hence ≥ 5 endpoints (Thm 4.3: |R| ≤ 25 + min(|E|, 5)), and the move makes a 50-point C7 set. The H side (5-caps, junctions) is not needed.
+    - SAT (`ALLR=1 E5=1`, no `BOTH`; about 45k variables at N = 22): UNSAT for **every signotope with N ≤ 22**. N ≤ 21 runs directly (N = 21: 245 s); N = 22 is cubed on the position of max R (`MAXR`), 20 cubes of under 270 s each.
+    - The threshold 5 is sharp, and 5 is special. With ≥ k endpoints the statement holds exactly up to N = 15 + k for k = 1, …, 4: it is SAT at N = 16, 17, 18, 19 respectively. The k = 4 counterexample at N = 19 has R = {0..4, 10..13}, G = ∅ and E = {10..13}; no x ∈ R can join H. The same pattern would predict failure at N = 20 for k = 5, but k = 5 holds at N = 20, 21 and 22.
+    - Margin with ≥ 5 endpoints: 4 at N = 16, 3 at N = 18, 2 at N = 20. The moving point need not be an endpoint: "only E fails" is SAT at N = 20.
+    - In the block pattern R = {0..4, 10..14}, L = rest at N = 20, the failure of 14 = max R together with any one of 3, 4, 10 or 13 is already contradictory.
+    - The two-sided version with the mirrored partition (P on S and P' on the mirror image, |R| = |R'|) is in `sat/mirror.py`.
   - **Margin** (`EXC=k`), the least number of valid moves:
     - 3 for N ≤ 14;
     - 2 for N = 15–17, namely point 0 into H and point N−1 into R;
     - 4 at N = 18 with ≥ 5 endpoints.
   - Restricting the moves fails: x = 0 alone, x = max R alone and h = N−1 alone are each SAT.
   - **Dead end:** moving only endpoints of 6-cups of R fails at N = 20 (`sat/xfer_ALL_N20_caseB.txt`, case B), while other points of R still move there.
-  - **Wanted:** a proof for all N, or a counterexample with ≥ 5 endpoints. Useful facts:
+  - **Wanted:** a proof of RML for all N, or a counterexample with ≥ 5 endpoints. Useful facts:
     - every point strictly between the ends of a 6-cup lies below its chord (otherwise a 3-cap closes a 7-gon);
     - a 5-cap c1…c4,h admits no 4-cup from c1 to h.
 - **Brute force:** re-proving even the known bounds did not finish in about 2 h (own2 D7@31 and C7@50), so D7@30 and C7@49 (new records) are out of reach this way.
