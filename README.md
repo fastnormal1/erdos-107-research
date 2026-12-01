@@ -141,9 +141,39 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
         - **J2 is a finite statement.** Deleting every point outside R and the five chosen out-cups keeps all hypotheses. So a minimal counterexample has at most 15 + 25 = 40 points, and every point lies in R or on a chosen out-cup (`MIN=1`).
         - **No counterexample has at most 29 points**: `j2.py` gives UNSAT for every N = 6, …, 29. N = 24 takes 4 s, 27 takes 49 s, 28 takes 83 s, 29 takes 195 s.
           - `FACTS=1` adds redundant clauses, each a direct consequence of "no 7-cup" or "no 6-cup + 3-cap polygon": (c5, c6, z) is a cap after every 6-cup (c1..c6); (w, c1, c2) is a cap before it; a point between c1 and c6 with (c1, y, c6) a cap lies on the cup; the out-cups of a5 and b5 end before e1 and e2.
-          - **N = 30 and N = 31 are UNSAT as well (231 s, 288 s)**, with the (4,5)-gons dropped (`DROP=45`, see below). Weaker hypotheses give a stronger statement, so **J2 has no counterexample with at most 31 points**. Sizes N = 32, …, 40 remain.
+          - **N = 30 and N = 31 are UNSAT as well (231 s, 288 s)**, with the (4,5)-gons dropped (`DROP=45`, see below). Weaker hypotheses give a stronger statement, so **J2 has no counterexample with at most 31 points**. Sizes N = 32, …, 40 remain for J2 as stated. For the application (G = ∅) the question is settled below.
         - **The two blocks.** F4 puts the out-cups of a5 and b5 before e1 and e2. So the left block C1 ∪ C2 ∪ Oa5 ∪ Ob5 (at most 22 points) lies entirely before x1, and the right block X ∪ Ox1 ∪ Ox2 ∪ Ox3 (at most 18 points) lies at or after x1. Each block alone is satisfiable at full size (22 resp. 18 pairwise disjoint points, `BLOCK=L|R`). Dropping one out-cup leaves J2 satisfiable at N = 30. The contradiction therefore comes only from how the two blocks interact.
         - **With (Z).** In Schroeder's setting with G = ∅, R also satisfies (Z), and with it Fact 1 (Schroeder's Lemma 4.1): (e, z, w) is a cup for every end e and z < w in R after e. Adding both (`Z=1`) makes J2 about 3 times faster (N = 26: 6 s). With (Z), any single out-cup of a5, b5 or x2 can be dropped at N = 22, but every such drop is SAT at N = 24, so the bound of 40 stays. **With (Z), N = 28, 30, 31, 32 are UNSAT in 26, 92, 136 and 242 s**, so in the G = ∅ application J2 has no counterexample with at most 32 points. Also with (Z), e1 < e2 < x1 < x2 < x3 is a 5-cup (Fact 1 for e1 and e2), so (e2, x1, f1) and (x_{i-1}, x_i, f_i) are caps for the first point f_i of each out-cup of x_i. Shortening one out-cup to a 5-cup still gives UNSAT for x3 (N = 20, 24) and x2 (N = 22, 25), but not for two of them together, nor for x1, a5 or b5, so this saves at most one point of the bound.
+        - **J2 holds in the G = ∅ application, for every size (LRAT-checked).** When G = ∅, U = R and L = S \ R. Schroeder's Thm 3.2 then gives two more hereditary facts: no 5-cap ends at a point of R, and no 6-cup starts outside R. In a minimal counterexample every point outside R lies on an out-cup and so in L (`SCHB=1`).
+          - With these facts **x2 needs no out-cup**. The statement J2′ uses the sources a5, b5, x1, x3 only (`SRC=a5,b5,x1,x3 Z=1 SCHB=1 FACTS=1 DROP=45`). Its minimal-counterexample bound is 15 + 4·5 = 35, and **it is UNSAT for every N = 6, …, 35**.
+          - Times: N = 31: 87 s, 32: 124 s, 33: 125 s. N = 34 and 35 add `EXACT=1` and take 99 s and 75 s. `EXACT=1` uses that every point lies in at least one of the 35 slots, so Σ(multiplicity − 1) = 35 − N.
+          - All 30 instances were rerun with `PROOF=path`, which keeps the CNF and writes a text LRAT proof (CaDiCaL `--lrat --binary=false`). Every proof is VERIFIED UNSAT by `sat/lratcheck.c`. The largest is N = 33: 805k lemmas, 357 MB. The proofs are not included; `PROOF=` regenerates them.
+          - F4 is checked separately by `sat/f4check.py`. It uses 11 points: a 6-cup (a1..a5, e1) and a 6-cup (a5, o1..o5) with e1 before o5. Only 7-cups, 6-caps and (6,3)-gons are forbidden, and all 5 orders are UNSAT. The other FACTS follow directly from "no 7-cup" and "no (6,3)-gon".
+          - Hence **Lemma J, and with it the RML, hold when G = ∅**: if R = U has ≥ 5 endpoints of 6-cups, some x ∈ R can join H.
+        - **General G: reduced to one case.** `SCHG=1` labels the points R, G or L, with U = R ∪ G. It adds Schroeder's facts for general G:
+          - no 5-cap ends in U;
+          - no 6-cup starts in L or ends in G;
+          - a 6-cup that starts in G ends in R;
+          - no point of R is a junction of U;
+          - Fact 1 holds with z < w in U;
+          - the last point of a type-B out-cup is in L.
+
+          Points of G need no junction witnesses here (a weaker hypothesis).
+          - **J2′ in which a5, b5, x1, x3 fail by type B is UNSAT for every N = 6, …, 35, for any G.** N = 33 takes 127 s; N = 34 and 35 (`EXACT=1`) take 110 s and 74 s.
+          - **Lemma EA (`sat/ea.py`): an end of a 6-cup in R never fails by type A.** Let D = (d1..d5, e) be a 6-cup in R, and let A = (g, h1..h4, e) be a 6-cup with g ∈ G and h ∉ R, where g is a junction of U: a 5-cup (w1..w4, g) and a 4-cap (g, v1, v2, v3) in U.
+            - In a minimal counterexample every point is named, so N ≤ 18. It is UNSAT for every N = 6, …, 18, and each instance is LRAT-checked.
+            - The junction witnesses matter: without them a type-A failure at e1 is SAT at N = 16 (`j2g.py SRC=e1 FORCEA=e1 NOW=1`).
+          - So x1 and x3, being ends of 6-cups, always fail by type B. **A counterexample to the general RML therefore needs a5 or b5 to fail only by type A, for every choice of C1 and C2.**
+          - **That case is open, and the evidence so far points to UNSAT.**
+            - `j2g.py AONLY=a5` encodes "a5 has no type-B out-cup at all". This is hereditary, and needs no extra points.
+            - With `NOW=1`, the first point of the in-cup is only labelled G, without junction witnesses. The bound is then 15 + 4·5 = 35.
+            - Both of these are UNSAT at N = 20, 22, 24 (≤ 9 s): a5 type-A only with b5, x1, x3 type B, and a5, b5 both type-A only.
+            - Without the in-cup of a5 it is SAT at N = 24, so the in-cup is needed.
+            - **If this holds up to N = 35, the RML holds for every G, and with it ES(7) ≤ 80.**
+          - What does not suffice:
+            - Sources at ends of 6-cups only (e1, e2, x1, x2, x3, also with Fact 1 for the x's via `XEND=1`) are SAT at N = 20–24.
+            - A penultimate point can fail by type A, even by type A only (a5 with e1 type B, SAT at N = 20).
+            - Moving g ∈ G into R fails only if g is a junction of R + g, because R + g ⊆ U has no 5-cap and any junction of it lies in G. So the witnesses of g can be taken in R (`j2g.py WR=1`). Still, the leftmost junction g0 together with failing witnesses gives no contradiction by itself (`sat/gzero.py`, SAT at N = 24).
         - **Failures in either direction.** If each source may instead end a 6-cup whose other points avoid R, the statement is false already at N = 16 (all five sources fail that way). A failure of type A needs the first point of the cup to be a junction; this is not kept under deleting points, so the general RML (G ≠ ∅) needs a different formulation (`sat/j2pm.py`).
         - **Which hypotheses J2 uses** (`DROP`, `ZONE`; "left" = before x1, "right" = at or after x1):
           - (4,5)-gons (4-cup + 5-cap on common ends) are never needed: J2 without them is UNSAT at N = 22, 24, 26, 28, 29, 30 and is faster (N = 28: 55 s instead of 83 s). Each of (6,3), (5,4) and the 7-cup is needed (dropping one gives SAT at N = 22).

@@ -6,7 +6,10 @@
 # UNSAT = Lemma J2 holds at this N.   usage: python j2.py N [seconds]    env SRC=a5,b5,x1,x2,x3  NOCAP6=1  MIN=0  OUT=file
 # further env: FACTS=1 (redundant proved clauses), DROP=45 (omit 4-cup + 5-cap gons), ZONE=cap:c42+c33m,gon54:endR (forbid a
 # structure only where it crosses x1), BLOCK=L|R (one block alone; EXT=1 adds one outside point), RIGID=1|2 (minimality swaps),
-# FXL=file (unverified interface facts, experiments only), C1LEN/C2LEN/OLEN/LITE (shortened chains), CADOPT, DUMP=file.pkl
+# FXL=file (unverified interface facts, experiments only), C1LEN/C2LEN/OLEN/LITE (shortened chains), CADOPT, DUMP=file.pkl,
+# Z=1 (property (Z) + Schroeder Lemma 4.1 for ends of 6-cups; both valid in the case G = empty, about 2-3x faster)
+# SCHB=1 (G = empty: no 5-cap ends in R, no 6-cup starts outside R), SCHG=1 (general G: labels R/G/L + Schroeder Thm 3.2 facts),
+# EXACT=1 (slot counting under MIN), XEND=1 (with SCHG: x1..x3 are ends of 6-cups), PROOF=path (keep CNF, write text LRAT)
 import sys, os, itertools, subprocess, time
 N = int(sys.argv[1]); LIM = int(sys.argv[2]) if len(sys.argv) > 2 else 280
 CAD = 'D:/lean/elan/toolchains/leanprover--lean4---v4.33.1/bin/cadical.exe'
@@ -114,7 +117,20 @@ if os.environ.get('MIN', '1') == '1':
     for x in R3:
         if EXT and x == (N - 1 if BLOCK == 'L' else 0): continue
         cl.append([r[x]] + onout[x])
-if os.environ.get('LITE') == '1':                # J2-lite: C1, C2 shortened (C1LEN, C2LEN < 6); impose what the full 6-cups give
+    if os.environ.get('EXACT') == '1' and not EXT:  # counting: every point has >= 1 slot, so sum(mult - 1) = #slots - N (pigeonhole made explicit)
+        slots_ = list(P.keys()); slack_ = len(slots_) - N
+        for x in R3:
+            lits_ = [P[s_][x] for s_ in slots_]
+            if slack_ == 0:
+                for i_, j_ in itertools.combinations(lits_, 2): cl.append([-i_, -j_])
+            elif slack_ == 1:
+                dx = var('dup', x)
+                for i_, j_ in itertools.combinations(lits_, 2): cl.append([-i_, -j_, dx])
+                for i_, j_, k_ in itertools.combinations(lits_, 3): cl.append([-i_, -j_, -k_])
+        if slack_ == 1:
+            for x, y in itertools.combinations(R3, 2): cl.append([-var('dup', x), -var('dup', y)])
+        if slack_ < 0: cl.append([])               # more points than slots: impossible under MIN
+if os.environ.get('LITE') == '1':               # J2-lite: C1, C2 shortened (C1LEN, C2LEN < 6); impose what the full 6-cups give
     for nm, (src, o) in (('C1', ('a5', 'Oa5')), ('C2', ('b5', 'Ob5'))):
         for p in R3:                             # F0: (pen, end, z) is a cap for every z after end
             for q in range(p + 1, N):
@@ -165,6 +181,61 @@ if os.environ.get('Z') == '1':                   # (Z): no point of R ends a 5-c
     for nm in NAMES_C:                            # Fact 1 (Schroeder L4.1): (e, z, w) is a cup for z < w in R after an end e
         for e_, z_, w_ in itertools.combinations(R3, 3):   # (else (pen, e, z, w) is a 4-cap in R from pen, which ends a 5-cup in R)
             cl.append([-P[nm, 6][e_], -r[z_], -r[w_], c(e_, z_, w_)])
+if os.environ.get('SCHB') == '1':                # G = empty: U = R, L = rest.  Schroeder Thm 3.2: no 5-cap ends in U, no 6-cup starts in L
+    KF = {}
+    for k in range(3, 6):
+        for a_, b_ in itertools.combinations(R3, 2):
+            KF[k, a_, b_] = new()
+            for z_ in range(a_): cl.append([c(z_, a_, b_), KF[k, a_, b_]] + ([-KF[k - 1, z_, a_]] if k > 3 else []))
+    for a_, b_ in itertools.combinations(R3, 2): cl.append([-KF[5, a_, b_], -r[b_]])
+    CB = {}                                       # k-cup starting with (a, b)
+    for k in range(3, 7):
+        for a_, b_ in itertools.combinations(R3, 2):
+            CB[k, a_, b_] = new()
+            for z_ in range(b_ + 1, N): cl.append([-c(a_, b_, z_), CB[k, a_, b_]] + ([-CB[k - 1, b_, z_]] if k > 3 else []))
+    for a_, b_ in itertools.combinations(R3, 2): cl.append([-CB[6, a_, b_], r[a_]])
+if os.environ.get('SCHG') == '1':                # general G: labels r (R), gl (G), the rest L; U = R u G.  Schroeder Thm 3.2 + L4.1:
+    gl = {x: var('gl', x) for x in R3}; u = {x: var('u', x) for x in R3}   # no 5-cap ends in U, no 6-cup starts in L or ends in G,
+    for x in R3:                                  # a 6-cup starting in G ends in R, R has no junction of U, Fact 1 with z < w in U
+        cl.append([-gl[x], -r[x]]); cl += [[-u[x], r[x], gl[x]], [u[x], -r[x]], [u[x], -gl[x]]]
+    CR = {}; KS = {}
+    for a_, b_ in itertools.combinations(R3, 2):
+        CR[2, a_, b_] = new(); cl.append([-u[a_], -u[b_], CR[2, a_, b_]])
+        KS[2, a_, b_] = new(); cl.append([-u[a_], -u[b_], KS[2, a_, b_]])
+    for k in range(3, 6):
+        for a_, b_ in itertools.combinations(R3, 2):
+            CR[k, a_, b_] = new()
+            for z_ in range(a_): cl.append([-CR[k - 1, z_, a_], -c(z_, a_, b_), -u[b_], CR[k, a_, b_]])
+    for k in range(3, 5):
+        for a_, b_ in itertools.combinations(R3, 2):
+            KS[k, a_, b_] = new()
+            for z_ in range(b_ + 1, N): cl.append([-KS[k - 1, b_, z_], c(a_, b_, z_), -u[a_], KS[k, a_, b_]])
+    for x in R3:
+        for j in range(x):
+            for j2 in range(x + 1, N): cl.append([-r[x], -CR[5, j, x], -KS[4, x, j2]])
+    for nm in NAMES_C:
+        for e_, z_, w_ in itertools.combinations(R3, 3): cl.append([-P[nm, 6][e_], -u[z_], -u[w_], c(e_, z_, w_)])
+    KF = {}; CB = {}; CE = {}; DG = {}
+    for a_, b_ in itertools.combinations(R3, 2):
+        DG[2, a_, b_] = new(); cl.append([-gl[a_], DG[2, a_, b_]])
+    for k in range(3, 7):
+        for a_, b_ in itertools.combinations(R3, 2):
+            CB[k, a_, b_] = new(); CE[k, a_, b_] = new(); DG[k, a_, b_] = new()
+            if k <= 5: KF[k, a_, b_] = new()
+            for z_ in range(b_ + 1, N): cl.append([-c(a_, b_, z_), CB[k, a_, b_]] + ([-CB[k - 1, b_, z_]] if k > 3 else []))
+            for z_ in range(a_):
+                cl.append([-c(z_, a_, b_), CE[k, a_, b_]] + ([-CE[k - 1, z_, a_]] if k > 3 else []))
+                cl.append([-DG[k - 1, z_, a_], -c(z_, a_, b_), DG[k, a_, b_]])
+                if k <= 5: cl.append([c(z_, a_, b_), KF[k, a_, b_]] + ([-KF[k - 1, z_, a_]] if k > 3 else []))
+    for a_, b_ in itertools.combinations(R3, 2):
+        cl.append([-KF[5, a_, b_], -u[b_]]); cl.append([-CB[6, a_, b_], u[a_]])
+        cl.append([-CE[6, a_, b_], -gl[b_]]); cl.append([-DG[6, a_, b_], r[b_]])
+    for s_ in SRC:                                # type B: the last point of the out-cup lies in L
+        if ('O' + s_, 5) in P:
+            for x in R3: cl.append([-P['O' + s_, 5][x], -gl[x]])
+if os.environ.get('XEND') == '1' and os.environ.get('SCHG') == '1':   # x1, x2, x3 are ends of 6-cups in R (true in the RML application):
+    for kx in (1, 2, 3):                          # Schroeder L4.1 in U: (x, z, w) is a cup for all z < w in U after x (no extra points)
+        for e_, z_, w_ in itertools.combinations(R3, 3): cl.append([-P['X', kx][e_], -u[z_], -u[w_], c(e_, z_, w_)])
 RIG = int(os.environ.get('RIGID', '0'))
 if RIG:                                           # minimal counterexample: a point covered by one out-cup only cannot be swapped for another point
     for s_ in SRC:                                # (otherwise the swapped system misses it and deleting it gives a smaller counterexample)
@@ -207,12 +278,14 @@ with open(TMP, 'w') as f:
 mb = os.path.getsize(TMP) / 1e6
 t0 = time.time()
 try:
-    p = subprocess.run([CAD, '-q'] + os.environ.get('CADOPT', '').split() + [TMP], capture_output=True, text=True, timeout=LIM); rc = p.returncode
+    PRF = os.environ.get('PROOF')                 # PROOF=path: keep the CNF as path.cnf, write a text LRAT proof to path.lrat
+    if PRF: import shutil; shutil.copy(TMP, PRF + '.cnf')
+    p = subprocess.run([CAD, '-q'] + os.environ.get('CADOPT', '').split() + [TMP] + (['--lrat', '--binary=false', PRF + '.lrat'] if PRF else []), capture_output=True, text=True, timeout=LIM); rc = p.returncode
 except subprocess.TimeoutExpired:
     p = None; rc = -1
 os.remove(TMP)
 res = {10: 'SAT', 20: 'UNSAT'}.get(rc, f'UNKNOWN ({LIM}s)')
-line = f'J2 N={N} SRC={",".join(SRC)} NOCAP6={os.environ.get("NOCAP6", "0")} MIN={os.environ.get("MIN", "1")} C1LEN={CL["C1"]} C2LEN={CL["C2"]} OLEN={os.environ.get("OLEN", "-")} FACTS={os.environ.get("FACTS", "0")} LITE={os.environ.get("LITE", "0")} DROP={os.environ.get("DROP", "-")} RIGID={RIG} Z={os.environ.get("Z", "0")} ZONE={os.environ.get("ZONE", "-")} BLOCK={BLOCK or "-"}: {res} ({time.time() - t0:.0f} s, {nv} vars, {mb:.0f} MB)'
+line = f'J2 N={N} SRC={",".join(SRC)} NOCAP6={os.environ.get("NOCAP6", "0")} MIN={os.environ.get("MIN", "1")} C1LEN={CL["C1"]} C2LEN={CL["C2"]} OLEN={os.environ.get("OLEN", "-")} FACTS={os.environ.get("FACTS", "0")} LITE={os.environ.get("LITE", "0")} DROP={os.environ.get("DROP", "-")} RIGID={RIG} Z={os.environ.get("Z", "0")} SCHB={os.environ.get("SCHB", "0")} SCHG={os.environ.get("SCHG", "0")} EXACT={os.environ.get("EXACT", "0")} ZONE={os.environ.get("ZONE", "-")} BLOCK={BLOCK or "-"}: {res} ({time.time() - t0:.0f} s, {nv} vars, {mb:.0f} MB)'
 if rc == 10:
     val = {int(x) for ln in p.stdout.splitlines() if ln.startswith('v ') for x in ln[2:].split() if int(x) > 0}
     pt = lambda nm, k: next(x for x in R3 if P[nm, k][x] in val)
