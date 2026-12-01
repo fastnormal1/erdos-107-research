@@ -159,7 +159,7 @@ Schroeder's bound is ES(7) ≤ C7 + D7 + 2 with C7 ≤ 49 and D7 ≤ M7(5;6) + 5
           - the last point of a type-B out-cup is in L.
 
           Points of G need no junction witnesses here (a weaker hypothesis).
-          - **J2′ in which a5, b5, x1, x3 fail by type B is UNSAT for every N = 6, …, 35, for any G.** N = 33 takes 127 s; N = 34 and 35 (`EXACT=1`) take 110 s and 74 s.
+          - **J2′ in which a5, b5, x1, x3 fail by type B is UNSAT for every N = 6, …, 35, for any G.** N = 33 takes 127 s; N = 34 and 35 (`EXACT=1`) take 110 s and 74 s. All 30 instances are LRAT-checked as well (largest N = 33: 830k lemmas).
           - **Lemma EA (`sat/ea.py`): an end of a 6-cup in R never fails by type A.** Let D = (d1..d5, e) be a 6-cup in R, and let A = (g, h1..h4, e) be a 6-cup with g ∈ G and h ∉ R, where g is a junction of U: a 5-cup (w1..w4, g) and a 4-cap (g, v1, v2, v3) in U.
             - In a minimal counterexample every point is named, so N ≤ 18. It is UNSAT for every N = 6, …, 18, and each instance is LRAT-checked.
             - The junction witnesses matter: without them a type-A failure at e1 is SAT at N = 16 (`j2g.py SRC=e1 FORCEA=e1 NOW=1`).
