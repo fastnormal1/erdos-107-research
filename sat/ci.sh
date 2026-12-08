@@ -33,7 +33,8 @@ else
   export OMA_REPUSH=1
   export OMA_FETCH="-q --depth 1 --filter=blob:none origin +refs/heads/oma-base:refs/remotes/base/main"
 fi
-export OMA_CI=1 OMA_MAIN=$W OMA_BASE=base/main OMA_PUSH=origin OMA_TMP=$RUNNER_TEMP
+# The job has 50 minutes: start no new submission after 35, so no step is left with a branch but no pull request.
+export OMA_BUDGET=2100 OMA_CI=1 OMA_MAIN=$W OMA_BASE=base/main OMA_PUSH=origin OMA_TMP=$RUNNER_TEMP
 echo "site: $(curl -sS -m 30 -o /dev/null -w '%{http_code}' 'https://lefttosolve.com/api/pending?handle=fastnormal1')"
 DRY=; [ "${DRYRUN:-0}" = 1 ] && DRY=--dry && export OMA_ASSUME="${ASSUME:-}"
 python3 "$R/sat/advance.py" --once $DRY "$R/trees/tree" "$R/trees/tree_pilot" "$R/trees/tree_pilot2" "$R/trees/tree_pilot3"

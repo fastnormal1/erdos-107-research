@@ -25,6 +25,9 @@ ME = 'fastnormal1'
 STUCK_HOURS = 6          # an open pull request without any CI run this long after its last update is re-pushed
 D = os.path.dirname(os.path.abspath(__file__))
 SPACING = 8
+BUDGET = int(os.environ.get('OMA_BUDGET', '0'))       # seconds a cycle may start new work (0 = no limit)
+T0 = time.time()
+def over(): return BUDGET and time.time() - T0 > BUDGET
 BASH = os.environ.get('OMA_BASH', 'D:/Git/bin/bash.exe' if os.name == 'nt' else 'bash')   # Git Bash, not WSL's bash.exe
 
 def git(*a, timeout=600):
@@ -58,7 +61,8 @@ def parent_ok(tree, parent, have):
     return b is None or have[parent] is None or have[parent] == b
 
 def branches(pattern='refs/heads/oma/*'):
-    p = git('ls-remote', PUSH, pattern, timeout=120)
+    try: p = git('ls-remote', PUSH, pattern, timeout=180)
+    except subprocess.TimeoutExpired: return None
     if p.returncode: return None
     return {l.split('refs/heads/oma/', 1)[1] for l in p.stdout.splitlines() if 'refs/heads/oma/' in l}
 
@@ -122,6 +126,7 @@ def repush(trees, have):
         except Exception as e:
             log(f'repush #{it["number"]}: {e}'); bad += 1; continue
         if any(x['conclusion'] != 'startup_failure' for x in runs): continue   # CI ran or is running
+        if over(): log('repush: time budget used, next cycle'); break
         p = subprocess.run([BASH, os.path.join(D, 'submit.sh'), rel, tree], capture_output=True, text=True,
                            env=dict(os.environ, REPUSH='1'))
         out = (p.stdout + p.stderr).strip()
@@ -144,7 +149,10 @@ def cycle(trees, dry):
         for r, rel, step, parent in sorted(rows(tree)):
             bid = os.path.basename(rel)[:-5]
             if rel in have or rel in done or bid in onfork or not parent_ok(tree, parent, have): continue
-            if bid in (branches(f'refs/heads/oma/{bid}') or set()): continue
+            if over(): log('time budget used, next cycle'); return n, bad
+            b = branches(f'refs/heads/oma/{bid}')
+            if b is None: log(f'round {r} {rel}: cannot check the fork branch, next cycle'); continue
+            if bid in b: continue
             env = dict(os.environ, **({'DRY': '1'} if dry else {}))
             p = subprocess.run([BASH, os.path.join(D, 'submit.sh'), rel, tree], capture_output=True, text=True, env=env)
             out = (p.stdout + p.stderr).strip()
