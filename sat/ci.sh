@@ -18,12 +18,19 @@ else
   echo "token: $(curl -sS -m 30 -I -H "Authorization: token $OMA_TOKEN" https://api.github.com/user | tr -d '\r' | grep -i -E '^(x-oauth-scopes|github-authentication-token-expiration|x-accepted-github-permissions):' | tr '\n' ' ')"
   git -C "$W" remote add origin "https://x-access-token:$OMA_TOKEN@github.com/$FORK.git"
   # The fork's branch oma-base is set to upstream main (same object network), so a push sends only the new objects.
-  S=$(gh api "repos/$UP/git/ref/heads/main" --jq .object.sha) || { echo "cannot read upstream main"; exit 1; }
   # Moving the branch over upstream commits that change .github/workflows needs the token scope "workflow".
-  E=$(gh api -X PATCH "repos/$FORK/git/refs/heads/oma-base" -f sha="$S" -F force=true 2>&1 > /dev/null) ||
-    gh api -X POST "repos/$FORK/git/refs" -f ref=refs/heads/oma-base -f sha="$S" > /dev/null 2>&1 ||
-    { echo "base ref failed: $E"; exit 1; }
+  # The fork is huge and GitHub often answers 502 or an empty body here: try several times before giving up.
+  S=; E=
+  for i in 1 2 3 4 5 6; do
+    S=$(gh api "repos/$UP/git/ref/heads/main" --jq .object.sha 2>&1) &&
+      { E=$(gh api -X PATCH "repos/$FORK/git/refs/heads/oma-base" -f sha="$S" -F force=true 2>&1 > /dev/null) ||
+        gh api -X POST "repos/$FORK/git/refs" -f ref=refs/heads/oma-base -f sha="$S" > /dev/null 2>&1; } && break
+    echo "base ref attempt $i failed: ${E:-$S}" | head -c 300; echo
+    S=; sleep $((20 * i))
+  done
+  [ -n "$S" ] || { echo "base ref failed"; exit 1; }
   echo "base $S"
+  export OMA_REPUSH=1
   export OMA_FETCH="-q --depth 1 --filter=blob:none origin +refs/heads/oma-base:refs/remotes/base/main"
 fi
 export OMA_CI=1 OMA_MAIN=$W OMA_BASE=base/main OMA_PUSH=origin OMA_TMP=$RUNNER_TEMP

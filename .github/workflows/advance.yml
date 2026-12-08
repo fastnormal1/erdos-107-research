@@ -1,9 +1,12 @@
 name: advance
 # Files each step of the Erdős 107 trees (trees/*) as a pull request to lefttosolve2/open-math-agents once its parent
-# reduction is merged there (sat/ci.sh -> sat/advance.py -> sat/submit.sh).  Needs the repository secret OMA_TOKEN.
-# The schedule has never fired for this repository, so a run started with chain=1 waits 20 minutes after its pass and
-# starts the next run itself (a workflow_dispatch from GITHUB_TOKEN does start a new run).  To stop the chain, set the
-# repository variable OMA_CHAIN to off, or disable the workflow.
+# reduction is merged there (sat/ci.sh -> sat/advance.py -> sat/submit.sh), and re-pushes our open pull requests that
+# never got a CI run.  Needs the repository secret OMA_TOKEN.
+# The schedule fires only a few times a day for this repository, so a run started with chain=1 waits 20 minutes after
+# its pass and starts the next run itself (a workflow_dispatch from GITHUB_TOKEN does start a new run).  The job "next"
+# runs even when the pass fails or times out, retries a dispatch that ends in startup_failure, and a scheduled run
+# starts a new chain when none is alive.  To stop the chain, set the repository variable OMA_CHAIN to off, or disable
+# the workflow.
 on:
   schedule:
     - cron: '11,31,51 * * * *'
@@ -27,7 +30,7 @@ permissions:
 jobs:
   advance:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: File every step whose parent is merged
@@ -36,10 +39,33 @@ jobs:
           DRYRUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
           ASSUME: ${{ inputs.assume }}
         run: bash sat/ci.sh
+  next:
+    needs: advance
+    if: ${{ always() && vars.OMA_CHAIN != 'off' && (github.event_name == 'schedule' || (inputs.chain == '1' && inputs.dry != '1')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
       - name: Start the next run
-        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.chain == '1' && inputs.dry != '1' && vars.OMA_CHAIN != 'off' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
         run: |
-          sleep 1200
-          gh workflow run advance.yml -R "$GITHUB_REPOSITORY" --ref main -f dry=0 -f chain=1
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # A scheduled run only revives a dead chain: a dispatched run that waits, runs or started < 45 min ago is alive.
+            alive=$(gh run list -R "$R" -w advance.yml -e workflow_dispatch -L 5 --json status,createdAt \
+              --jq '[.[] | select(.status != "completed" or ((.createdAt | fromdateiso8601) > (now - 2700)))] | length')
+            if [ "${alive:-0}" != 0 ]; then echo "chain alive"; exit 0; fi
+            echo "no chain: starting one"
+          else
+            sleep 1200
+          fi
+          for t in 1 2 3 4; do
+            since=$(date -u +%s)
+            if ! gh workflow run advance.yml -R "$R" --ref main -f dry=0 -f chain=1; then sleep 60; continue; fi
+            sleep 60
+            c=$(gh run list -R "$R" -w advance.yml -e workflow_dispatch -L 3 --json conclusion,createdAt \
+              --jq "[.[] | select((.createdAt | fromdateiso8601) >= $since - 10)][0].conclusion // \"none\"")
+            if [ "$c" != startup_failure ] && [ "$c" != none ]; then echo "next run started"; exit 0; fi
+            echo "attempt $t: next run $c, again"; sleep 120
+          done
+          exit 1
